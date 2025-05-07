@@ -1,5 +1,5 @@
 Rails.application.routes.draw do
-  devise_for users:, controllers: { omniauth_callbacks: "users/omniauth_callbacks" }, skip: [ :sessions, :registrations ]
+  devise_for :users, controllers: { omniauth_callbacks: "users/omniauth_callbacks" }, skip: [ :sessions, :registrations ]
 
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
@@ -13,7 +13,7 @@ Rails.application.routes.draw do
 
   # Defines the root path route ("/")
   # root "posts#index"
-
+  get "pages/home"
   root "pages#home"
   get "/intro", to: "pages#intro", as: "user_root"
   get "/submit", to: "pages#submit"
