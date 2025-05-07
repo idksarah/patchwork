@@ -14,7 +14,7 @@ class Users::OmniauthCallbacksController < Devise::OmniauthCallbacksController
         provider: request.env["omniauth.auth"].provider,
         uid: request.env["omniauth.auth"].uid,
         email: request.env["omniauth.auth"].info.email
-      }      
+      }
       redirect_to root_path
     end
   end

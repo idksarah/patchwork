@@ -1,5 +1,5 @@
 Rails.application.routes.draw do
-  devise_for :users, :controllers => { :omniauth_callbacks => "users/omniauth_callbacks" }, skip: [:sessions, :registrations]
+  devise_for users:, controllers: { omniauth_callbacks: "users/omniauth_callbacks" }, skip: [ :sessions, :registrations ]
 
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
@@ -15,12 +15,12 @@ Rails.application.routes.draw do
   # root "posts#index"
 
   root "pages#home"
-  get "/intro", to: "pages#intro", as: 'user_root'
+  get "/intro", to: "pages#intro", as: "user_root"
   get "/submit", to: "pages#submit"
-  get "/scrapbook", to: "pages#scrapbook"  
+  get "/scrapbook", to: "pages#scrapbook"
 
   devise_scope :user do
-    get 'sign_in', :to => 'devise/sessions#new', :as => :new_user_session
-    get 'sign_out', :to => 'devise/sessions#destroy', :as => :destroy_user_session
+    get "sign_in", to: "devise/sessions#new", as: :new_user_session
+    get "sign_out", to: "devise/sessions#destroy", as: :destroy_user_session
   end
 end
