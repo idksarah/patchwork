@@ -20,6 +20,9 @@ class Users::OmniauthCallbacksController < Devise::OmniauthCallbacksController
   end
 
   def failure
-    redirect_to root_path, set_flash_message(:notice, :failure, kind: "slack") if is_navigational_format?
+    logger.info(params[:error_description])
+    reason = params[:error_description]
+    redirect_to root_path
+    set_flash_message(:notice, :failure, kind: "slack", reason: reason) if is_navigational_format?
   end
 end
