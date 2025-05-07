@@ -23,6 +23,11 @@
   </head>
 
   <body class = "min-h-screen p-10 *:h-full flex flex-col bg-[url(/bg.svg)] bg-yellow-100">
-      <%= yield %>
+
+  <div class = "mx-auto *:text-sm *:bg-tape *:text-white m-2 *:p-3 *:empty:p-0 *:empty:border-0 *:border *:rounded-full *:border-black">
+       <p class="notice"><%= notice %></p>
+       <p class="alert"><%= alert %></p>      
+  </div>
+       <%= yield %>
   </body>
 </html>

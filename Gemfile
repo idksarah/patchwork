@@ -65,3 +65,15 @@ group :test do
 end
 
 gem "view_component", "~> 3.21"
+
+gem 'omniauth-slack-openid'
+
+gem "omniauth", "~> 2"
+
+gem 'omniauth-rails_csrf_protection', '~> 1.0'
+
+gem "dotenv", "~> 3.1", groups: [:development, :test]
+
+gem "devise", "~> 4.9"
+
+gem "oauth2", "~> 2.0"
