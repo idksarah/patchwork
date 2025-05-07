@@ -1,12 +1,16 @@
-<div class = "flex flex-col h-full flex-1">
-    <%= render(HeadingComponent.new(title: "Welcome to Patchwork!", class_name: "text-2xl md:text-4xl")) %>
-    <div class = "grid md:grid-cols-2 pt-10 flex-1 gap-5">
-        <div class = "flex flex-col gap-4 h-full">
-            <div class = "p-5 bg-white rounded-lg border-black border flex-1">a</div>
-            <%= link_to render(HeadingComponent.new(title: "Submit Project")), "submit" %>
+<div class = "bg-[#907668] p-4 md:p-10 h-full flex-1 flex flex-col border-4 border-[#563016]">
+    <div class = "grid grid-cols-7 h-full flex-1 border-4 border-[#563016]">
+        <div class = "col-span-full md:col-span-5 bg-white flex flex-col">
+            <%= render(HeadingComponent.new(title: "What's this?!", class_name: "mt-10 text-4xl md:text-8xl")) %>
+            <p class = "m-10">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. </p>
+            <div class = "flex-1 grid grid-cols-4">
+                <% for i in 0..7 do %>
+                    <div id = "patch_<%=i%>" class = "col-span-1 bg-gray-400">content</div>
+                <% end %>
+            </div>
         </div>
+        <div class = "hidden md:inline md:col-span-2 bg-black">
 
-        <a href = "/scrapbook" class = "bg-orange-800 flex-1"></a>
         </div>
     </div>
 </div>

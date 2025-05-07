@@ -109,6 +109,8 @@ GEM
       responders
       warden (~> 1.2.3)
     dotenv (3.1.8)
+    dragula-rails (3.7.0)
+      railties (>= 3.1)
     drb (2.2.1)
     ed25519 (1.4.0)
     erubi (1.13.1)
@@ -436,6 +438,7 @@ DEPENDENCIES
   debug
   devise (~> 4.9)
   dotenv (~> 3.1)
+  dragula-rails (~> 3.7)
   importmap-rails
   jbuilder
   kamal

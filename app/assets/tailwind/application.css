@@ -1,11 +1,27 @@
 @import url('https://fonts.googleapis.com/css2?family=Finger+Paint&display=swap');
 @import "tailwindcss";
 
+@font-face {
+    font-family: Abyss;
+    src: url('/Abyss.otf');
+}
+
+@font-face {
+    font-family: Terserah;
+    src: url('/Terserah.otf');
+}
+
+
 @theme {
     --font-body: 'Finger Paint', sans-serif;
+    --font-heading: 'Terserah', sans-serif;
     --color-tape: oklch(0.8 0.1236 78.62);
 }
 
-div {
-    @apply font-body;
+p {
+    @apply font-body text-[#563016] text-sm md:text-base;
+}
+
+h1 {
+    @apply font-heading;
 }

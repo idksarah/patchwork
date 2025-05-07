@@ -77,3 +77,5 @@ gem "dotenv", "~> 3.1", groups: [ :development, :test ]
 gem "devise", "~> 4.9"
 
 gem "oauth2", "~> 2.0"
+
+gem "dragula-rails", "~> 3.7"
