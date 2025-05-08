@@ -1,4 +1,7 @@
-<div class = "mx-auto my-auto h-full flex flex-col items-center justify-center">
-  <img class = "" src = "https://hc-cdn.hel1.your-objectstorage.com/s/v3/7e643dd329d1e1447f2d7f50153269c5b83e3293_image.png"/>
-  <%= link_to render(HeadingComponent.new(title: "Enter")), "intro" %>
+<div class="absolute h-screen w-screen">
+  <img class=" absolute top-0 left-0 w-full h-full object-cover -z-10" src="https://hc-cdn.hel1.your-objectstorage.com/s/v3/0c6a98f54b4a6ec15900bcce07e461e6017b973c_image.png"/>
+  <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center justify-center">
+    <img class="z-10" src="https://hc-cdn.hel1.your-objectstorage.com/s/v3/7e643dd329d1e1447f2d7f50153269c5b83e3293_image.png"/>
+    <%= link_to render(HeadingComponent.new(title: "Enter")), "intro", class: "z-10 mt-4" %>
+  </div>
 </div>

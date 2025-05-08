@@ -25,3 +25,7 @@ p {
 h1 {
     @apply font-heading;
 }
+
+body {
+    height: 100vh;
+}
