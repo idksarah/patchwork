@@ -16,7 +16,20 @@
     --font-body: 'Finger Paint', sans-serif;
     --font-heading: 'Terserah', sans-serif;
     --color-tape: oklch(0.8 0.1236 78.62);
+    --color-cream: oklch(0.98 0.0068 67.74);
+    --color-brown: oklch(0.35 0.0675 52.99);
+    --color-tan: oklch(0.59 0.0388 49.88);
+
 }
+
+@layer base {
+    .font-outline-2 {
+      -webkit-text-stroke: 2px black;
+    }
+    .font-outline-4 {
+      -webkit-text-stroke: 4px black;
+    }
+  }
 
 p {
     @apply font-body text-[#563016] text-sm md:text-base;

@@ -2,7 +2,7 @@
 <div class = "flex flex-col items-center justify-center flex-1">
   <div class = "self-center">
   <%- if devise_mapping.omniauthable? %>
-      <%= button_to render(HeadingComponent.new(title: "Sign In")), omniauth_authorize_path(resource_name, "slack_openid"), data: { 'turbo-method' => :post, turbo: false } %><br />
+      <%= button_to render(HeadingComponent.new(title: "Sign In", class_name: "text-4xl md:text-6xl")), omniauth_authorize_path(resource_name, "slack_openid"), data: { 'turbo-method' => :post, turbo: false } %><br />
   <% end %>
   </div>
 

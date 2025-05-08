@@ -1,11 +1,23 @@
-<div class = "bg-[#907668] p-4 md:p-10 h-full flex-1 flex flex-col border-4 border-[#563016]">
-    <div class = "grid grid-cols-7 h-full flex-1 border-4 border-[#563016]">
-        <div class = "col-span-full md:col-span-5 bg-white flex flex-col">
-            <%= render(HeadingComponent.new(title: "What's this?!", class_name: "mt-10 text-4xl md:text-8xl")) %>
-            <p class = "m-10">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. </p>
+<%= render SignComponent.new do |component| %>
+    <% component.with_children do %>
+    <div class = "grid grid-cols-7 h-full flex-1 border-4 border-brown">
+        <div class = "col-span-full md:col-span-5 bg-cream flex flex-col">
+            <div class = "m-6 md:m-10">
+            <%= render(HeadingComponent.new(title: "What's this?!", class_name: "text-6xl md:text-8xl")) %>
+            <p>
+                You're logged in as <%= link_to current_user.display_name, user_path(current_user)%>.
+            </p>
+            <p class = "">
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. 
+                </p>
+            </div>
             <div class = "flex-1 grid grid-cols-4" id="patch">
                 <% for i in 0..7 do %>
-                    <div class = "col-span-1 bg-gray-500">content<%=i%></div>
+                <%#= info
+                    loop should be replaced with patches
+                    the patches should eventually link to places, like one should send the user to /scrapbook or /scrapbook/my 
+                %>
+                    <button class = "col-span-1 bg-gray-500 hover:scale-110 hover:rotate-2">content<%=i%></button>
                 <% end %>
             </div>
         </div>
@@ -13,4 +25,5 @@
 
         </div>
     </div>
-</div>
+    <% end %>
+<% end %>
