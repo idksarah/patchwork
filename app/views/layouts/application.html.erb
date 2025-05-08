@@ -26,10 +26,11 @@
     <%= javascript_include_tag "dragula", "data-turbo-track": "reload" %>
     <%= javascript_include_tag "application", "data-turbo-track": "reload" %>  
 
-  <div class = "mx-auto *:text-sm *:bg-tape *:text-white m-2 *:p-3 *:empty:p-0 *:empty:border-0 *:border *:rounded-full *:border-black">
+  <div class = "basis-0 mx-auto *:text-sm *:bg-tape *:text-white *:p-3 *:empty:p-0 *:empty:border-0 *:border *:rounded-full *:border-black">
        <p class="notice"><%= notice %></p>
        <p class="alert"><%= alert %></p>      
-  </div>
+  </div
+
        <%= yield %>
   </body>
 </html>
