@@ -19,11 +19,12 @@
 
     <%# Includes all stylesheet files in app/assets/stylesheets %>
     <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
-    <%= javascript_importmap_tags %>
-    <%= javascript_import_module_tag "application" %>
   </head>
 
   <body class = "min-h-screen p-10 *:h-full flex flex-col bg-[url(/bg.svg)] bg-yellow-100">
+    <%= stylesheet_link_tag "dragula", "data-turbo-track": "reload" %>
+    <%= javascript_include_tag "dragula", "data-turbo-track": "reload" %>
+    <%= javascript_include_tag "application", "data-turbo-track": "reload" %>  
 
   <div class = "mx-auto *:text-sm *:bg-tape *:text-white m-2 *:p-3 *:empty:p-0 *:empty:border-0 *:border *:rounded-full *:border-black">
        <p class="notice"><%= notice %></p>

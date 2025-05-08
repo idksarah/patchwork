@@ -3,9 +3,10 @@
         <div class = "col-span-full md:col-span-5 bg-white flex flex-col">
             <%= render(HeadingComponent.new(title: "What's this?!", class_name: "mt-10 text-4xl md:text-8xl")) %>
             <p class = "m-10">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. </p>
-            <div class = "flex-1 grid grid-cols-4">
+            <div class = "flex-1 grid grid-cols-4 patch">
                 <% for i in 0..7 do %>
-                    <div id = "patch_<%=i%>" class = "col-span-1 bg-gray-400">content</div>
+                    <div class = "col-span-1 bg-gray-400">content</div 
+                    <% # replace these divs with the images but just make sure they're still in the parent > 
                 <% end %>
             </div>
         </div>
