@@ -2,8 +2,17 @@ class User < ApplicationRecord
   devise :database_authenticatable, :rememberable, :validatable,
        :omniauthable, omniauth_providers: [ :slack_openid ]
 
+  def next_scrapbook
+    self.class.where("id > ?", id).first || self.class.where("id = 1").first
+  end
+
+  def prev_scrapbook
+    self.class.where("id < ?", id).last || self.class.last
+  end
+
   def self.from_omniauth(auth)
     find_or_create_by(provider: auth.provider, uid: auth.uid) do |user|
+      logger.info(auth)
       user.email = auth.info.email
       user.password = Devise.friendly_token[0, 20]
       user.slack_id = auth.extra.data.user_id

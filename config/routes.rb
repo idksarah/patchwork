@@ -17,7 +17,7 @@ Rails.application.routes.draw do
   root "pages#home"
   get "/intro", to: "pages#intro", as: "user_root"
   get "/submit", to: "pages#submit"
-  get "/scrapbook", to: "pages#scrapbook"
+  get "/scrapbook/(:id)", to: "pages#scrapbook", as: "user"
 
   devise_scope :user do
     get "sign_in", to: "devise/sessions#new", as: :new_user_session
