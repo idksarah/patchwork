@@ -1,3 +1,11 @@
-<div>
-yeahkjfdsklfjsdklfjsdkljfklds
-</div>
+<%= render SignComponent.new do |component| %>
+    <%= component.with_children do %>
+        <div class = "relative flex flex-col gap-8 h-full">
+            <%= render HeadingComponent.new(title: "Submit Project", class_name: "text-4xl md:text-6xl") %>
+            
+            <div class = "grow overflow-scroll"> 
+                <div class = "w-full h-full overflow-scroll" data-fillout-id="tLZtx876Ngus" data-fillout-embed-type="standard" data-fillout-inherit-parameters data-fillout-dynamic-resize data-fillout-domain="forms.hackclub.com"></div><script src="https://server.fillout.com/embed/v1/"></script>
+            </div>
+        </div>
+    <% end %>
+<% end %>

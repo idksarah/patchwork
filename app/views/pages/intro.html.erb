@@ -3,7 +3,7 @@
     <div class = "grid grid-cols-7 h-full flex-1 border-4 border-brown">
         <div class = "col-span-full md:col-span-5 bg-cream flex flex-col">
             <div class = "m-6 md:m-10">
-            <%= render(HeadingComponent.new(title: "What's this?!", class_name: "text-6xl md:text-8xl")) %>
+            <%= render(HeadingComponent.new(title: "What's this?!", class_name: "text-5xl md:text-7xl")) %>
             <p>
                 You're logged in as <%= link_to current_user.display_name, user_path(current_user)%>.
             </p>

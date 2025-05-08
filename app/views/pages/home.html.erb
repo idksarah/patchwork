@@ -4,7 +4,7 @@
     <%= render SignComponent.new do |component| %>
       <% component.with_children do %>
         <img class="z-10" src="https://hc-cdn.hel1.your-objectstorage.com/s/v3/7e643dd329d1e1447f2d7f50153269c5b83e3293_image.png"/>
-        <%= link_to render(HeadingComponent.new(title: "Enter")), "intro", class: "z-10 mt-4 text-3xl md:text-6xl hover:shadow-yellow-500" %>
+        <%= link_to render(HeadingComponent.new(title: "Enter")), "intro", class: "z-10 mt-4 text-3xl md:text-6xl *:border-2 *:border-brown *:rounded-md *:hover:animate-wiggle" %>
       <% end %>
     <% end %>
   </div>
