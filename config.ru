@@ -4,3 +4,8 @@ require_relative "config/environment"
 
 run Rails.application
 Rails.application.load_server
+
+require 'rack/rewrite'
+use Rack::Rewrite do
+    r301 %r{^/(.*)/$}, '/$1'
+end

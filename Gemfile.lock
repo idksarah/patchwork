@@ -259,6 +259,7 @@ GEM
     rack-protection (3.2.0)
       base64 (>= 0.1.0)
       rack (~> 2.2, >= 2.2.4)
+    rack-rewrite (1.5.1)
     rack-session (1.0.2)
       rack (< 3)
     rack-test (2.2.0)
@@ -456,6 +457,7 @@ DEPENDENCIES
   pg (~> 1.5)
   propshaft
   puma (>= 5.0)
+  rack-rewrite (~> 1.5)
   rails (~> 8.0.2)
   rubocop-rails-omakase
   selenium-webdriver

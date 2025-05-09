@@ -1,0 +1,20 @@
+<%= form_with model: patch do |form| %>
+  <div>
+    <span>
+      <%= form.label :name %>
+      <%= form.text_field :name %>
+    </span>
+    <span>
+      <%= form.label :image_url %>
+      <%= form.text_field :image_url %>
+    </span>
+    <span>
+      <%= form.label :description %>
+      <%= form.text_field :description %>
+    </span>
+  </div>
+
+  <div>
+    <%= form.submit %>
+  </div>
+<% end %>

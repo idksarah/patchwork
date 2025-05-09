@@ -1,28 +1,43 @@
 <%= render SignComponent.new do |component| %>
     <% component.with_children do %>
-    <div class = "grid grid-cols-7 h-full flex-1 border-4 border-brown">
-        <div class = "col-span-full md:col-span-5 bg-cream flex flex-col">
-            <div class = "m-6 md:m-10">
+    <div class = "grid grid-cols-9 h-full flex-1 border-4 border-dashed border-brown">
+        <div class = "col-span-full md:col-span-7 bg-cream flex flex-col">
+            <div class = "grow m-4 md:m-6">
             <%= render(HeadingComponent.new(title: "What's this?!", class_name: "text-5xl md:text-7xl")) %>
-            <p>
-                You're logged in as <%= link_to current_user.display_name, user_path(current_user)%>.
-            </p>
-            <p class = "">
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. 
+            <div class = "text-sm">
+                <p>
+                    You're logged in as <%= link_to current_user.display_name, user_path(current_user)%>, with admin: <%= current_user.admin %>.
                 </p>
-            </div>
-            <div class = "flex-1 grid grid-cols-4" id="patch">
-                <% for i in 0..7 do %>
-                <%#= info
-                    loop should be replaced with patches
-                    the patches should eventually link to places, like one should send the user to /scrapbook or /scrapbook/my 
-                %>
-                    <button class = "col-span-1 bg-gray-500 hover:scale-110 hover:rotate-2">content<%=i%></button>
+                <p>
+                    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. 
+                </p>
+                </div>
+                </div>
+
+            <div class = "flex-1 grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 *:object-cover *:min-w-0 *:aspect-square *:col-span-1 *:bg-gray-500 *:hover:scale-110 *:hover:animate-wiggle" id="patch">
+                <%= link_to user_path do %>
+                    <img src = "https://hc-cdn.hel1.your-objectstorage.com/s/v3/6816028de26497885386230ef8e15a2daaaa7c8b_image.png"/>
                 <% end %>
+
+                <%= link_to "submit" do %>
+                    <img src = "https://hc-cdn.hel1.your-objectstorage.com/s/v3/b3343e14a493417eec6148954c14e41cc3fd945d_image.png"/>
+                <% end %>
+
+                <img src = "https://hc-cdn.hel1.your-objectstorage.com/s/v3/328e4c0f7c0bf373eec1042d98009dce98dc2ae3_image.png"/>
+                <img src = "https://hc-cdn.hel1.your-objectstorage.com/s/v3/e95ccd50d47aa1baf1235c462277e49cd8faa8db_image.png"/>
+                <img src = "https://hc-cdn.hel1.your-objectstorage.com/s/v3/77a5a14230ce7a32a68966dc28b48d74c82d005a_image.png"/>
+                <img src = "https://hc-cdn.hel1.your-objectstorage.com/s/v3/286da11c304e144d687fc0c6e8a6f0d34b7262dd_image.png"/>
+                <img src = "https://hc-cdn.hel1.your-objectstorage.com/s/v3/ad41218953612b6b1aaa92c066705be2dd0e9304_image.png"/>
+                
+                <%= link_to destroy_user_session_path do %>
+                    <img src = "https://hc-cdn.hel1.your-objectstorage.com/s/v3/1c0da2b9f81a722c1dedd6991f16dd1a2501bb4e_image.png"/>
+                <% end %>
+                <button class = "hidden max-sm:inline md:inline ">content</button>
+                <button class = "hidden md:inline ">content</button>
             </div>
         </div>
-        <div class = "hidden md:inline md:col-span-2 bg-black">
-
+        <div class = "hidden md:flex items-center justify-center md:col-span-2 bg-[#121423]">
+            <img class="object-cover" src = "https://hc-cdn.hel1.your-objectstorage.com/s/v3/63365f5495fd3e0ab4efff5316105438874cee97_image.png">
         </div>
     </div>
     <% end %>

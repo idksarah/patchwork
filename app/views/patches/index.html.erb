@@ -1,0 +1,15 @@
+<%= render SignComponent.new do |component| %>
+    <% component.with_children do %>
+    <%= render HeadingComponent.new(title: "Collect 'em all!", class_name: "text-5xl md:text-7xl")%>
+        <div class = "flex flex-wrap flex-row py-5 justify-center"> 
+            <% @patches.each do |patch| %>
+                <%= link_to patch do %>
+                <div class = "border-3 bg-brown/50 border-black/50 text-center p-5 *:font-body *:text-white rounded-lg">
+                    <span><%= patch.name %></span>
+                    <%= image_tag patch.image_url, class: "h-48" %>
+                </div>
+                <% end %>
+            <% end %>
+    </div>
+    <% end %>
+<% end %>
