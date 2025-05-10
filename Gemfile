@@ -79,3 +79,9 @@ gem "devise", "~> 4.9"
 gem "oauth2", "~> 2.0"
 
 gem "dragula-rails", "~> 3.7"
+
+gem "httparty", "~> 0.23.1"
+
+gem "pg", "~> 1.5"
+
+gem "rack-rewrite", "~> 1.5"
