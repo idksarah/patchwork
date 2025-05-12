@@ -18,6 +18,7 @@ Rails.application.routes.draw do
   get "/intro", to: "pages#intro", as: "user_root"
   get "/submit", to: "pages#submit"
   get "/scrapbook/(:id)", to: "pages#scrapbook", as: "user"
+  get "/faq", to: "pages#faq"
 
   resources :patches
 
