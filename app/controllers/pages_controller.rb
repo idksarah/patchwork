@@ -13,8 +13,8 @@ class PagesController < ApplicationController
     else
       @user = User.find(current_user.id)
     end
-    @previous_user = @user.prev_scrapbook
-    @next_user = @user.next_scrapbook
+    @previous_user = @user.prev_item
+    @next_user = @user.next_item
   end
 
   def submit

@@ -1,0 +1,11 @@
+<%= render SignComponent.new do |component| %>
+    <%= component.with_children do %>
+        <div class = "relative flex flex-col gap-8 h-full">
+            <%= render HeadingComponent.new(title: "FAQ", class_name: "text-4xl md:text-6xl") %>
+            
+            <div class = "grow overflow-scroll"> 
+                <p>haaaai</p>
+            </div>
+        </div>
+    <% end %>
+<% end %>

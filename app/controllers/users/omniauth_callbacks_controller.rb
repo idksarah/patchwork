@@ -7,7 +7,9 @@ class Users::OmniauthCallbacksController < Devise::OmniauthCallbacksController
     # You need to implement the method below in your model (e.g. app/models/user.rb)
     @access_token = request.env["omniauth.auth"].credentials.token
     response = HTTParty.get("https://slack.com/api/users.profile.get", headers: { Authorization: "Bearer " + @access_token, 'Content-Type': "application/json" })
-    @display_name = response["profile"]["display_name"]
+    puts response.body
+
+    @display_name = response.dig("profile", "display_name").presence || response.dig("profile", "real_name")
 
     @user = User.from_omniauth(request.env["omniauth.auth"], @display_name)
     if @user.persisted?
