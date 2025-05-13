@@ -3,7 +3,7 @@
     <div class = "grid grid-cols-9 h-full flex-1 border-4 border-dashed border-brown">
         <div class = "col-span-full md:col-span-7 bg-cream flex flex-col">
             <div class = "grow m-4 md:m-6">
-            <%= render(HeadingComponent.new(title: "What's this?!", class_name: "text-5xl md:text-7xl")) %>
+            <%= render(HeadingComponent.new(title: "what's this?", class_name: "text-5xl md:text-7xl")) %>
             <div class = "text-sm">
                 <p>
                     You're logged in as <%= link_to current_user.display_name, user_path(current_user)%>, with admin: <%= current_user.admin %>.
@@ -22,10 +22,15 @@
                 <%= link_to "submit" do %>
                     <img src = "https://hc-cdn.hel1.your-objectstorage.com/s/v3/ceb80dae9171b3770f2c09173a57726ab61b753e_img_2794.jpg"/>
                 <% end %>
-                
-                <img src = "https://hc-cdn.hel1.your-objectstorage.com/s/v3/8a18683d5f2d25ee1382fd8b26580624579ea594_img_2793.jpg"/>
-
-                <img src = "https://hc-cdn.hel1.your-objectstorage.com/s/v3/b4ed7e3dea355f045743f429bdab2871d22d08ab_img_2790.jpg"/>
+                <%= link_to "patches" do %>
+                    <img src = "https://hc-cdn.hel1.your-objectstorage.com/s/v3/286da11c304e144d687fc0c6e8a6f0d34b7262dd_image.png"/>
+                <% end %>
+                <%= link_to "time_tracking" do %>
+                    <img src = "https://hc-cdn.hel1.your-objectstorage.com/s/v3/8a18683d5f2d25ee1382fd8b26580624579ea594_img_2793.jpg"/>
+                <% end %>
+                <%= link_to "prizes" do %>
+                    <img src = "https://hc-cdn.hel1.your-objectstorage.com/s/v3/b4ed7e3dea355f045743f429bdab2871d22d08ab_img_2790.jpg"/>
+                <% end %>
 
                 <img id ="toggle-sfx" src = "https://hc-cdn.hel1.your-objectstorage.com/s/v3/082f52def4e4f6033f7f6fc48102b0cdd1ce802e_img_2791.jpg"/>
                 <%= link_to "faq" do %>
@@ -35,7 +40,6 @@
                 <%= link_to destroy_user_session_path do %>
                     <img src = "https://hc-cdn.hel1.your-objectstorage.com/s/v3/f87b89b4fdcc8e45ca59ae668fe736fad0c5269a_img_2788.jpg"/>
                 <% end %>
-                <img src = "https://hc-cdn.hel1.your-objectstorage.com/s/v3/286da11c304e144d687fc0c6e8a6f0d34b7262dd_image.png"/>
                 <button class = "hidden max-sm:inline md:inline ">content</button>
                 <button class = "hidden md:inline ">content</button>
             </div>

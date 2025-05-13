@@ -2,19 +2,19 @@
 @import "tailwindcss";
 
 @font-face {
-    font-family: Abyss;
-    src: url('/Abyss.otf');
+    font-family: Ikigai_Bold;
+    src: url('/Ikigai-Bold.otf');
 }
 
 @font-face {
-    font-family: Terserah;
-    src: url('/Terserah.otf');
+    font-family: Ikigai;
+    src: url('/Ikigai-Regular.otf');
 }
 
 
 @theme {
-    --font-body: 'Finger Paint', sans-serif;
-    --font-heading: 'Terserah', sans-serif;
+    --font-body: 'Ikigai', sans-serif;
+    --font-heading: 'Ikigai_Bold', sans-serif;
     --color-tape: oklch(0.8 0.1236 78.62);
     --color-cream: oklch(0.98 0.0068 67.74);
     --color-brown: oklch(0.35 0.0675 52.99);
@@ -34,9 +34,6 @@
 }
 
 @layer base {
-    .font-outline-2 {
-      -webkit-text-stroke: 2px black;
-    }
     .font-outline-4 {
       -webkit-text-stroke: 4px black;
     }

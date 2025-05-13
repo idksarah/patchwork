@@ -19,6 +19,8 @@ Rails.application.routes.draw do
   get "/submit", to: "pages#submit"
   get "/scrapbook/(:id)", to: "pages#scrapbook", as: "user"
   get "/faq", to: "pages#faq"
+  get "/time_tracking", to: "pages#time_tracking"
+  get "/prizes", to: "pages#prizes"
 
   resources :patches
 

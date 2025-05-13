@@ -1,8 +1,7 @@
 <%= render SignComponent.new do |component| %>
     <%= component.with_children do %>
         <div class = "relative flex flex-col gap-8 h-full">
-            <%= render HeadingComponent.new(title: "FAQ", class_name: "text-4xl md:text-6xl") %>
-
+            <%= render HeadingComponent.new(title: "faq", class_name: "text-4xl md:text-6xl") %>
             
             <div class = "bg-cream grow overflow-scroll rounded-4xl"> 
                 <div class="relative flex flex-col gap-8 h-full items-center">
@@ -12,6 +11,7 @@
                     <%= render QaComponent.new(question:"how do prizes work?", answer:"check the prizes page!")%>
                     <%= render QaComponent.new(question:"who can participate?", answer:"minors :tongue emoji:")%>
                     <%= render QaComponent.new(question:"what can i make?", answer:"whatever just not a bomb pls")%>
+                    <%= render QaComponent.new(question:"i have more questions!", answer:"ask in #patchwork :D")%>
                 </div>
             </div>
         </div>
