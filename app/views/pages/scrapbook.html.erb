@@ -1,66 +1,111 @@
-<style>
+<style> <%# styles have to be manually applied because shopify draggable is not compatible with tailwind %>
 .draggable-mirror {
   opacity: 0.8 !important;
   z-index: 9999 !important;
   pointer-events: none !important;
-  width: 50%;
-  height: 40%;
+  width: 25%;
+  height: 35%;
   border: 2px dashed #888 !important;
   box-shadow: 0 2px 8px rgba(0,0,0,0.2) !important;
 }
 </style>
-<% if @user == current_user %>
+
+  <%# lol. lmao even %>
+  <% components = { 
+    "component_0" => content_tag(:div, id: "component_0", class: "basis-1/3 flex flex-col items-center justify-center") do
+      image_tag("https://hc-cdn.hel1.your-objectstorage.com/s/v3/b7edc1ebc8c5c4ee111bc087627ac997aa733682_image.png", class: "object-cover h-64") +
+      content_tag(:span, "0. a patch. greyed out if the user hasn't unlocked it.")
+    end,
+    "component_1" => content_tag(:div, id: "component_1", class: "basis-1/3 flex flex-col items-center justify-center") do
+      content_tag(:span, class: "relative p-3 !bg-white border border-black rotate-4") do
+        content_tag(:span, '1.', class: "absolute bg-tape px-6 py-2 top-0 -left-4 -rotate-45") +
+        content_tag(:span, '', class: "absolute bg-tape px-6 py-2 bottom-0 -right-4 -rotate-45") +
+        image_tag("https://placehold.co/600x400", class: "w-full h-36 object-cover")
+      end
+    end,
+    "component_2" => content_tag(:div, id: "component_2", class: "basis-2/3 flex flex-col items-center justify-center") do
+      content_tag(:span, class: "-rotate-2") do
+        content_tag(:span, "2. This data is pulled from Airtable, or a form, or something. It's a description of what the user has been working on and stuff. Wow. Hopefully it looks authentic and handwritten.")
+      end
+    end,
+    "component_3" => content_tag(:div, id: "component_3", class: "basis-2/3") do
+      "3. content"
+    end,
+    "component_4" => content_tag(:div, id: "component_4", class: "basis-1/2") do
+      content_tag(:h1, "4. jank") + "sdfsdk"
+    end,     
+    "component_5" => content_tag(:div, id: "component_5", class: "basis-1/2") do
+      content_tag(:h1, "5. lorem ipsum") + "sdfkldsjfks"
+    end,
+    "component_6" => content_tag(:div, id: "component_6", class: "basis-1/2 flex flex-col items-center justify-center") do
+      content_tag(:span, class: "block relative") do
+        content_tag(:span, '6.', class: "bg-tape py-3 px-6 rotate-6 absolute -top-2 left-1/2 -translate-x-1/2") +
+        image_tag("https://placehold.co/600x400", class: "object-cover h-48")
+      end
+    end,
+    "component_7" => content_tag(:div, id: "component_7", class: "basis-1/2 flex flex-col items-center justify-center") do
+      content_tag(:span, class: "block relative") do
+        content_tag(:span, '7.', class: "bg-tape py-3 px-6 rotate-6 absolute -top-2 left-1/2 -translate-x-1/2") +
+        image_tag("https://placehold.co/600x400", class: "object-cover h-48")
+      end
+    end
+} %>
+
     <script type="module">
-    import Swappable from 'https://cdn.jsdelivr.net/npm/@shopify/draggable/build/esm/Swappable/Swappable.mjs';
-    import Sortable from 'https://cdn.jsdelivr.net/npm/@shopify/draggable/build/esm/Sortable/Sortable.mjs';
-    import SwapAnimation from 'https://cdn.jsdelivr.net/npm/@shopify/draggable/build/esm/Plugins/SwapAnimation/SwapAnimation.mjs';
-    import Focusable from 'https://cdn.jsdelivr.net/npm/@shopify/draggable@1.1.4/build/esm/Draggable/Plugins/Focusable/Focusable.mjs';
-    let sortOrder = []
-    const sortable = new Sortable(document.querySelectorAll('.dragzone'), {
-        draggable: 'div',
-        swapAnimation: {
-        duration: 200,
-        easingFunction: 'ease-in-out',
-        horizontal: true,
-        },
-        plugins: [SwapAnimation]})
-    sortable.on('sortable:start', () => console.log('sortable:start'));
-    sortable.on('sortable:sort', () => console.log('sortable:sort'));
-    sortable.on('sortable:sorted', () => console.log('sortable:sorted'));
-    sortable.on('sortable:stop', (event) => { // this is so jank
-        console.log('sortable:stop');
-        const itemsa = Array.from(document.querySelectorAll('.dragzone > div'));
-        const dragZones = Array.from(document.querySelectorAll('.dragzone'));
-        let order
-        let moved_item = event.data.dragEvent.data.source.id
-        let parentDragZone = event.oldContainer
-        dragZones.forEach((zone, i) => {
-            const items = Array.from(zone.children).map(item => item.id).filter(i => i )
-            if (zone == parentDragZone){
-                if (event.newContainer == zone && event.oldContainer == zone){ // was already in and moved inside the current dropzone being evaluated
-                    if (event.newIndex < event.oldIndex ){ // moved down in the same dropzone
-                        console.log("moved down in the same dropzone")
-                        order = [...new Set(items)] //remove second instance of duplicate
-                    } else { // moved up in the same dropzone
-                        console.log("moved up in the same dropzone")
-                        order = [...new Set(items.reverse())].reverse()  // remove first instance of duplicate
+    let fetchedSortOrder = <%= @user.scrapbook.is_a?(String) ? raw(@user.scrapbook.presence || '{}') : @user.scrapbook.to_json.html_safe %>;
+    let sortOrder = fetchedSortOrder || {"1": ["component_0", "component_1", "component_2", "component_3"], "2": ["component_4", "component_5", "component_6", "component_7"]};
+    <% if @user == current_user %>
+        import Sortable from 'https://cdn.jsdelivr.net/npm/@shopify/draggable/build/esm/Sortable/Sortable.mjs';
+        import SwapAnimation from 'https://cdn.jsdelivr.net/npm/@shopify/draggable/build/esm/Plugins/SwapAnimation/SwapAnimation.mjs';
+        import Focusable from 'https://cdn.jsdelivr.net/npm/@shopify/draggable@1.1.4/build/esm/Draggable/Plugins/Focusable/Focusable.mjs';
+        // i've tried and i literally cannot figure out how to use importmap w/ @shopify draggable, plus draggable-rails is broken or somethingf so enjoy these cdn'd links. also apparently it's broken on firefox anyways? 
+        const sortable = new Sortable(document.querySelectorAll('.dragzone'), {
+            draggable: 'div',
+            swapAnimation: {
+            duration: 200,
+            easingFunction: 'ease-in-out',
+            horizontal: true,
+            },
+            plugins: [SwapAnimation]})
+        sortable.on('sortable:stop', (event) => { // this is so jank
+            console.log('sortable:stop');
+            const itemsa = Array.from(document.querySelectorAll('.dragzone > div'));
+            const dragZones = Array.from(document.querySelectorAll('.dragzone'));
+            let order 
+            let moved_item = event.data.dragEvent.data.source.id
+            let parentDragZone = event.oldContainer
+            console.log(event)
+            
+            dragZones.forEach((zone, i) => {
+              console.log("iterating")
+                const items = Array.from(zone.children).map(item => item.id).filter(i => i )
+                if (zone == parentDragZone){
+                    if (event.newContainer == zone && event.oldContainer == zone){ // was already in and moved inside the current dropzone being evaluated
+                        if (event.newIndex < event.oldIndex ){ // moved down in the same dropzone
+                            console.log("moved down in the same dropzone")
+                            order = [...new Set(items)] //remove second instance of duplicate
+                        } else { // moved up in the same dropzone
+                            console.log("moved up in the same dropzone")
+                            order = [...new Set(items.reverse())].reverse()  // remove first instance of duplicate
+                        }
+                    } else if ( event.oldContainer != zone){ // originated in the current zone being evaluated but moved out
+                        console.log("originated in the current zone being evaluated but moved out")
+                        order = items.filter(i => i != moved_item); // remove ghost in original container
+                    } else { // originated in the other zone and moved in to the zone being evaluated
+                        console.log("originated in the other zone and moved in to the zone being evaluated")
+                        order = items.filter(i => i != moved_item)
                     }
-                } else if ( event.oldContainer != zone){ // originated in the current zone being evaluated but moved out
-                    console.log("originated in the current zone being evaluated but moved out")
-                    order = items.filter(i => i != moved_item); // remove ghost in original container
-                } else { // originated in the other zone and moved in to the zone being evaluated
-                    console.log("originated in the other zone and moved in to the zone being evaluated")
-                    order = items.filter(i => i != moved_item)
+                } else {
+                  console.log("zone != parentdragzone")
+                    order = items
                 }
-            } else {
-                order = items
-            }
-        sortOrder[i] = order
-        })
-        console.log(sortOrder)
-        })
+            sortOrder[i+1] = order
+            })
+            document.getElementById("scrapbook_order").value = JSON.stringify(sortOrder)
+            })
+          <% end %>
     </script>
-<% end %>
+
 
 <div class = "flex flex-col gap-4">
     <div class = "flex flex-row gap-4 items-center justify-center w-full">
@@ -69,23 +114,27 @@
             <% end %>
             <%= render(HeadingComponent.new(title: @user.display_name + "'s scrapbook", class_name: "text-5xl md:text-6xl")) %>
             <%= link_to user_path( @next_user ), class: "animate-bounce size-6" do %>
-                <svg xmlns="http://www.w3.org/2000/svg" class = "fill-white" viewBox="0 0 256 512"><!--!Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2025 Fonticons, Inc.--><path d="M246.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-128-128c-9.2-9.2-22.9-11.9-34.9-6.9s-19.8 16.6-19.8 29.6l0 256c0 12.9-7.8 24.6-19.8 29.6s25.7 2.2-34.9-6.9l128-128z"/></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" class = "fill-white" viewBox="0 0 256 512"><!--!Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2025 Fonticons, Inc.--><path d="M246.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-128-128c-9.2-9.2-22.9-11.9-34.9-6.9s-19.8 16.6-19.8 29.6l0 256c0 12.9 7.8 24.6 19.8 29.6s25.7 2.2 34.9-6.9l128-128z"/></svg>            
+            <% end %>
+            <% if @user == current_user %>
+                <%= form_with model: @user do |form| %>
+                <%= form.hidden_field :scrapbook, id: "scrapbook_order" %>
+                <%= form.submit "Save" %>
+                <% end %>
             <% end %>
         </div>
-    <div class = "flex flex-col md:flex-row  flex-1 grow gap-5 p-4 bg-brown/80">
-        <div id = "side_1" class = "dragzone bg-brown/60 flex-1 grow flex flex-row flex-wrap *:grow *:w-full *:border">
-            <div id = "component_0" class = "bg-gray-600 basis-1/2">0 Lorem ipsum dolor sit amet. This is some description about something wow</div>
-            <div id = "component_1" class = "bg-gray-500 basis-1/3">1</div>
-            <div id = "component_2" class = "bg-gray-400 basis-2/3">2Wow more text. ajksfjskfjslkjdfklsfs</div>
-            <div id = "component_3" class = "bg-gray-100 basis-2/3">3</div>
+    <% scrapbook = @user.scrapbook.is_a?(String) ? JSON.parse(@user.scrapbook.presence || '{}') : (@user.scrapbook || {}) %>
 
-        </div>
-        <div id = "side_2" class = "dragzone bg-brown/60 flex-1 grow flex flex-row flex-wrap *:grow *:w-full *:border">
-            <div id = "component_4" class = "bg-gray-200 basis-1/3">4filler text filler text</div>
-            <div id = "component_5" class = "bg-gray-300 basis-1/2">5</div>
-            <div id = "component_6" class = "bg-gray-300 basis-1/2">6</div>
-            <div id = "component_7" class = "bg-gray-300 basis-1/2">7</div>
-
-        </div>
+    <div class = "flex flex-col md:flex-row *:bg-cream flex-1 grow gap-5 p-4 bg-brown/80 *:text-xl *:font-body *:text-black">
+      <div id = "side_1" class = "dragzone flex-1 grow basis-1/2 flex flex-row flex-wrap *:grow *:w-full *:px-6 *:py-2">
+        <% (scrapbook["1"] || ["component_0", "component_1", "component_2", "component_3"]).each do |component_id| %>
+          <%= components[component_id] if components[component_id] %>
+        <% end %>
+      </div>
+      <div id = "side_2" class = "dragzone basis-1/2 flex-1 grow flex flex-row flex-wrap *:grow *:w-full *:px-6 *:py-2">
+        <% (scrapbook["2"] || ["component_4", "component_5", "component_6", "component_7"]).each do |component_id| %>
+          <%= components[component_id] if components[component_id] %>
+        <% end %>
+      </div>
     </div>
 </div>

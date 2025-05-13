@@ -18,6 +18,8 @@ Rails.application.routes.draw do
   get "/intro", to: "pages#intro", as: "user_root"
   get "/submit", to: "pages#submit"
   get "/scrapbook/(:id)", to: "pages#scrapbook", as: "user"
+  patch "/scrapbook/(:id)", to: "pages#update" # don't even
+  # creates the "WORST rails routing ever", asked to leave hack club
   get "/faq", to: "pages#faq"
   get "/time_tracking", to: "pages#time_tracking"
   get "/prizes", to: "pages#prizes"

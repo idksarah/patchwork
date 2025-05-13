@@ -85,5 +85,3 @@ gem "httparty", "~> 0.23.1"
 gem "pg", "~> 1.5"
 
 gem "rack-rewrite", "~> 1.5"
-
-gem "json_canvas"
