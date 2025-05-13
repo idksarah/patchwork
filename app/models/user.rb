@@ -1,4 +1,5 @@
 require "httparty"
+require "json_canvas"
 class User < ApplicationRecord
   devise :database_authenticatable, :rememberable, :validatable,
        :omniauthable, omniauth_providers: [ :slack_openid ]

@@ -148,6 +148,7 @@ GEM
       actionview (>= 5.0.0)
       activesupport (>= 5.0.0)
     json (2.11.3)
+    json_canvas (0.1.0)
     jwt (2.10.1)
       base64
     kamal (2.5.3)
@@ -449,6 +450,7 @@ DEPENDENCIES
   httparty (~> 0.23.1)
   importmap-rails
   jbuilder
+  json_canvas
   kamal
   oauth2 (~> 2.0)
   omniauth (~> 2)
