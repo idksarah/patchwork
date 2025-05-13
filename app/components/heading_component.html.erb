@@ -1,3 +1,8 @@
-<div class = "bg-cream p-4 md:p-6 rounded-4xl font-heading text-tape/60 text-center font-bold font-outline-2 <%= @class_name %>">
-    <%= @title %>
+<div class="bg-cream p-4 md:p-6 rounded-4xl font-heading text-tape/60 text-center font-bold font-outline-2 <%= @class_name %>">
+  <div class="flex items-center justify-center gap-2">
+    <% if request.path != "/intro" && request.path != "/" && request.path != "/sign_in" %>
+        <%= render "home_button" %>
+    <% end %>
+    <span><%= @title %></span>
+  </div>
 </div>

@@ -2,9 +2,17 @@
     <%= component.with_children do %>
         <div class = "relative flex flex-col gap-8 h-full">
             <%= render HeadingComponent.new(title: "FAQ", class_name: "text-4xl md:text-6xl") %>
+
             
-            <div class = "grow overflow-scroll"> 
-                <p>haaaai</p>
+            <div class = "bg-cream grow overflow-scroll rounded-4xl"> 
+                <div class="relative flex flex-col gap-8 h-full items-center">
+                    <%= render QaComponent.new(question:"what's pathcowkr!!!!?!?!", answer:"most aura ysws EVER :DDDD")%>
+                    <%= render QaComponent.new(question:"is it free", answer:"ofc it is")%>
+                    <%= render QaComponent.new(question:"when this end", answer:"idk icl")%>
+                    <%= render QaComponent.new(question:"how do prizes work?", answer:"check the prizes page!")%>
+                    <%= render QaComponent.new(question:"who can participate?", answer:"minors :tongue emoji:")%>
+                    <%= render QaComponent.new(question:"what can i make?", answer:"whatever just not a bomb pls")%>
+                </div>
             </div>
         </div>
     <% end %>
