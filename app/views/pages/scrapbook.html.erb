@@ -1,5 +1,5 @@
-<style> <%# styles have to be manually applied because shopify draggable is not compatible with tailwind %>
-.draggable-mirror {
+<style>
+  .draggable-mirror { /* styles have to be manually applied because shopify draggable is not compatible with tailwind */
   opacity: 0.8 !important;
   z-index: 9999 !important;
   pointer-events: none !important;
@@ -9,8 +9,7 @@
   box-shadow: 0 2px 8px rgba(0,0,0,0.2) !important;
 }
 </style>
-
-  <%# lol. lmao even %>
+<%# lol. lmao even %>
   <% components = { 
     "component_0" => content_tag(:div, id: "component_0", class: "basis-1/3 flex flex-col items-center justify-center") do
       image_tag("https://hc-cdn.hel1.your-objectstorage.com/s/v3/b7edc1ebc8c5c4ee111bc087627ac997aa733682_image.png", class: "object-cover h-64") +
