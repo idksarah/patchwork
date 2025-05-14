@@ -6,8 +6,7 @@ class Users::OmniauthCallbacksController < Devise::OmniauthCallbacksController
   def slack_openid
     # You need to implement the method below in your model (e.g. app/models/user.rb)
     @access_token = request.env["omniauth.auth"].credentials.token
-    response = HTTParty.get("https://slack.com/api/users.profile.get", headers: { Authorization: "Bearer " + @access_token, 'Content-Type': "application/json" })
-
+    response = HTTParty.get("https://slack.com/api/users.profile.get?user=" + request.env["omniauth.auth"].uid.split("-")[1], headers: { Authorization: "Bearer " + ENV["BOT_USER_OAUTH_TOKEN"], 'Content-Type': "application/json" })
     @display_name = response.dig("profile", "display_name").presence || response.dig("profile", "real_name")
 
     @user = User.from_omniauth(request.env["omniauth.auth"], @display_name)
