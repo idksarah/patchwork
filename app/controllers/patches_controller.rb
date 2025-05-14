@@ -1,6 +1,7 @@
 class PatchesController < ApplicationController
   before_action :authenticate_admin!, :set_patch,  only: %i[ edit update destroy show ]
   before_action :authenticate_admin!, only: [ :new, :create ]
+
   layout "home", only: [ :show ]
 
   def index
@@ -10,6 +11,7 @@ class PatchesController < ApplicationController
   def show
     @previous_patch = @patch.prev_item
     @next_patch = @patch.next_item
+    @project = current_user.projects.find_by(patch_id: @patch.id)
   end
 
   def new
@@ -39,6 +41,17 @@ class PatchesController < ApplicationController
   def destroy
     @patch.destroy
     redirect_to user_root
+  end
+
+  def start_project
+    @patch = Patch.find(params[:id])
+    @project = current_user.projects.find_by(patch_id: @patch.id)
+
+    if @project.nil?
+      @project = current_user.projects.create!(patch: @patch)
+    end
+
+    redirect_to patch_path(@patch)
   end
 
   private

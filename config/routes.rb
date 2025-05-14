@@ -24,10 +24,18 @@ Rails.application.routes.draw do
   get "/time_tracking", to: "pages#time_tracking"
   get "/prizes", to: "pages#prizes"
 
-  resources :patches
-
   devise_scope :user do
     get "sign_in", to: "devise/sessions#new", as: :new_user_session
     get "sign_out", to: "devise/sessions#destroy", as: :destroy_user_session
   end
+
+  resources :patches do
+    post "start_project", on: :member
+  end
+
+  resources :projects do
+    post "send_invitation", on: :member
+  end
+
+  get "accept_invite/:token", to: "invitations#accept", as: "accept_invite"
 end
