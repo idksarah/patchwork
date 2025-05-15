@@ -1,0 +1,9 @@
+<!-- app/views/invitations/redirect_to_slack.html.erb -->
+<h2>Redirecting to Slack login...</h2>
+
+<%= form_tag user_slack_openid_omniauth_authorize_path, method: :post, id: "redirect_form" do %>
+<% end %>
+
+<script>
+  document.getElementById("redirect_form").submit();
+</script>

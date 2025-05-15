@@ -4,6 +4,8 @@ class Users::OmniauthCallbacksController < Devise::OmniauthCallbacksController
   skip_before_action :verify_authenticity_token
 
   def slack_openid
+  Rails.logger.debug "AUTH HASH: #{request.env['omniauth.auth'].inspect}"
+  Rails.logger.debug "OMNIAUTH ERROR: #{request.env['omniauth.error']}" if request.env["omniauth.error"]
     # You need to implement the method below in your model (e.g. app/models/user.rb)
     @access_token = request.env["omniauth.auth"].credentials.token
     response = HTTParty.get("https://slack.com/api/users.profile.get?user=" + request.env["omniauth.auth"].uid.split("-")[1], headers: { Authorization: "Bearer " + ENV["BOT_USER_OAUTH_TOKEN"], 'Content-Type': "application/json" })
