@@ -48,7 +48,7 @@ class PatchesController < ApplicationController
     @project = current_user.projects.find_by(patch_id: @patch.id)
 
     if @project.nil?
-      @project = current_user.projects.create!(patch: @patch)
+      @project = current_user.projects.create!()
     end
 
     redirect_to patch_path(@patch)

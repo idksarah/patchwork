@@ -4,8 +4,8 @@ class User < ApplicationRecord
        :omniauthable, omniauth_providers: [ :slack_openid ]
 
   has_many :sent_invitations, class_name: "Invitation", foreign_key: "sender_id"
-  has_many :project_memberships
-  has_many :projects
+  has_many :project_contributions
+  has_many :projects, through: :project_contributions
 
   def self.from_omniauth(auth, display_name)
     find_or_create_by(provider: auth.provider, uid: auth.uid) do |user|

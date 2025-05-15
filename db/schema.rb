@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_05_14_030318) do
+ActiveRecord::Schema[8.0].define(version: 2025_05_15_065915) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -43,6 +43,16 @@ ActiveRecord::Schema[8.0].define(version: 2025_05_14_030318) do
     t.string "description"
   end
 
+  create_table "project_contributions", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.bigint "project_id", null: false
+    t.text "description"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["project_id"], name: "index_project_contributions_on_project_id"
+    t.index ["user_id"], name: "index_project_contributions_on_user_id"
+  end
+
   create_table "project_memberships", force: :cascade do |t|
     t.bigint "user_id", null: false
     t.bigint "project_id", null: false
@@ -58,6 +68,8 @@ ActiveRecord::Schema[8.0].define(version: 2025_05_14_030318) do
     t.datetime "updated_at", null: false
     t.bigint "patch_id", null: false
     t.bigint "user_id", null: false
+    t.integer "collaborators", default: [], array: true
+    t.integer "project_number"
     t.index ["patch_id"], name: "index_projects_on_patch_id"
     t.index ["user_id"], name: "index_projects_on_user_id"
   end
@@ -87,6 +99,8 @@ ActiveRecord::Schema[8.0].define(version: 2025_05_14_030318) do
   add_foreign_key "invitations", "users", column: "sender_id"
   add_foreign_key "memberships", "projects"
   add_foreign_key "memberships", "users"
+  add_foreign_key "project_contributions", "projects"
+  add_foreign_key "project_contributions", "users"
   add_foreign_key "project_memberships", "projects"
   add_foreign_key "project_memberships", "users"
   add_foreign_key "projects", "patches"
