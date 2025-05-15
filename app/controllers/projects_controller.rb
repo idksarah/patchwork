@@ -21,7 +21,6 @@ class ProjectsController < ApplicationController
     redirect_back(fallback_location: patches_path, notice: "invitation sent!")
   end
 
-
   private
 
   def set_project

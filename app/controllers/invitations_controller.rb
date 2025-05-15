@@ -16,6 +16,6 @@ class InvitationsController < ApplicationController
     ProjectMembership.create!(user: current_user, project: invitation.project)
     invitation.update!(accepted: true)
 
-    redirect_to project_path(invitation.project), notice: "You’ve joined the project!"
+    redirect_to patches_path, notice: "You’ve joined the project!"
   end
 end
