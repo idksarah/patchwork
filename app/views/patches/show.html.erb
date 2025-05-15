@@ -1,14 +1,14 @@
 <div class="absolute h-screen w-screen">
-    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center justify-center">
+    <div class="absolute max-md:w-full top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center justify-center">
         <div class = "flex flex-row gap-4 grow items-center justify-center w-full">
 
             <%= link_to patch_path( @next_patch ), class: "animate-bounce" do %>
                     <svg xmlns="http://www.w3.org/2000/svg" class = "size-20 fill-tan" viewBox="0 0 256 512"><!--!Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2025 Fonticons, Inc.--><path d="M9.4 278.6c-12.5-12.5-12.5-32.8 0-45.3l128-128c9.2-9.2 22.9-11.9 34.9-6.9s19.8 16.6 19.8 29.6l0 256c0 12.9-7.8 24.6-19.8 29.6s-25.7 2.2-34.9-6.9l-128-128z"/></svg>
             <% end %>
 
-            <%= render SignComponent.new(class_name: "flex items-center justify-center") do |component|  %>
+            <%= render SignComponent.new(class_name: "flex items-center justify-center gap-4") do |component|  %>
                 <%= component.with_children do %>
-                        <%= render HeadingComponent.new(title: @patch.name, class_name: "text-5xl md:text-7xl w-max") %>
+                        <%= render HeadingComponent.new(title: @patch.name, class_name: "text-5xl md:text-7xl max-md:w-full w-max") %>
                         <%= image_tag @patch.image_url, class: "h-48" %>
                         <span class = "font-body text-white"><%= @patch.description %></span>
                 <% end %>

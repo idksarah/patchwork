@@ -22,14 +22,18 @@ class PagesController < ApplicationController
     @user = User.find(params[:id])
     if @user == current_user
       json_parsed_order = JSON.parse(params[:user][:scrapbook])
-      @user.scrapbook = json_parsed_order
-      if @user.update(user_params)
-        redirect_to @user
+      if validate_scrapbook_params(json_parsed_order)
+        @user.scrapbook = json_parsed_order
+        if @user.update(user_params)
+          redirect_to @user
+        else
+          redirect_to user_root_path, status: :unprocessable_entity
+        end
       else
-        render :user_root, status: :unprocessable_entity
+        redirect_to user_root_path, status: :unprocessable_entity
       end
     else
-      render :user_root, status: :unauthorized
+      redirect_to user_root_path, status: :unauthorized
     end
   end
 
@@ -39,5 +43,10 @@ class PagesController < ApplicationController
   private
   def user_params
     params.expect(user: [ :scrapbook ])
+  end
+
+  def validate_scrapbook_params(params)
+    params.values.flatten.all? { | value | value.split("_")[0] === "component" && true if Float(value.split("_")[1]) rescue false }
+    # to do: check values are unique
   end
 end
