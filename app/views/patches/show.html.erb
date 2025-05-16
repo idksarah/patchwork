@@ -1,7 +1,8 @@
 <div class="absolute h-screen w-screen">
-    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center justify-center">
-        <div class = "flex flex-row gap-4 grow items-center justify-center w-full">
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center justify-between">
+        <div class = "flex flex-col md:flex-row gap-4 justify-center grow items-center w-full">
 
+        <div class = "flex flex-row gap-4 justify-center items-center">
             <%= link_to patch_path( @next_patch ), class: "animate-bounce" do %>
                     <svg xmlns="http://www.w3.org/2000/svg" class = "size-20 fill-tan" viewBox="0 0 256 512"><!--!Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2025 Fonticons, Inc.--><path d="M9.4 278.6c-12.5-12.5-12.5-32.8 0-45.3l128-128c9.2-9.2 22.9-11.9 34.9-6.9s19.8 16.6 19.8 29.6l0 256c0 12.9-7.8 24.6-19.8 29.6s-25.7 2.2-34.9-6.9l-128-128z"/></svg>
             <% end %>
@@ -14,36 +15,38 @@
                     <span class = "font-body text-white"><%= @patch.description %></span>
             <% end %>
         <% end %>
-            <div class="flex gap-4">
-                <button type="button" data-action="click->project-form#showStart" class="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition">Start a Project</button>
-                <button type="button" class="bg-gray-400 text-white px-4 py-2 rounded-lg opacity-50 cursor-not-allowed" disabled>Join a Project (coming soon)</button>
-                </div>
+                    <%= link_to patch_path( @next_patch ), class: "animate-bounce" do %>
+                <svg xmlns="http://www.w3.org/2000/svg" class = "size-20 fill-tan" viewBox="0 0 256 512"><!--!Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2025 Fonticons, Inc.--><path d="M246.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-128-128c-9.2-9.2-22.9-11.9-34.9-6.9s-19.8 16.6-19.8 29.6l0 256c0 12.9 7.8 24.6 19.8 29.6s25.7 2.2 34.9-6.9l128-128z"/></svg>
+            <% end %>
+        </div>
+        <div class = "flex flex-col gap-4">
+            <div class="flex flex-row gap-4 *:font-heading *:text-lg">
+                <button type="button" data-action="click->project-form#showStart" class="bg-tan text-white px-4 py-2 rounded-lg  transition">Start a Project</button>
+                <button type="button" class="bg-tan text-white px-4 py-2 rounded-lg opacity-50 cursor-not-allowed" disabled>Join a Project (coming soon)</button>
+            </div>
 
                 <!-- deal with hidden stuff later -->
-                <div class="flex flex-col gap-4 items-start" data-project-form-target="startForm">
+                <div class="flex flex-col gap-4 grow-1 *:font-body *:text-xl" data-project-form-target="startForm">
                 <%= form_with model: Project.new, url: projects_path, local: true do |f| %>
                     <div>
                     <%= f.label :name, "Project Name" %>
-                    <%= f.text_field :name, value: "New Project", class: "border rounded px-2 py-1 w-64" %>
+                    <%= f.text_field :name, placeholder: "New Project", class: "border rounded px-2 py-1 w-64" %>
                     </div>
 
                     <div>
                     <%= f.label :description, "Project Description" %>
-                    <%= f.text_area :description, value: "Write your project details here...", rows: 4, class: "border rounded px-2 py-1 w-64" %>
+                    <%= f.text_area :description, placeholder: "Write your project details here...", rows: 4, class: "border rounded px-2 py-1 w-64" %>
                     </div>
 
                     <div>
-                    <%= f.label :invite_emails, "Invite Collaborators (comma-separated emails)" %>
-                    <%= text_field_tag :invite_emails, "", class: "border rounded px-2 py-1 w-64" %>
+                    <%= f.label :invite_emails, "Invite Collaborators" %>
+                    <%= text_field_tag :invite_emails, "", placeholder: "alice@email.com,bob@email.com", class: "border rounded px-2 py-1 w-64" %>
                     </div>
 
-                    <%= f.submit "Create Project", class: "bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700" %>
+                    <div><%= f.submit "Create Project", class: "bg-cream text-brown px-4 py-2 rounded hover:bg-tan hover:text-white" %></div>
                 <% end %>
                 </div>
-
-            <%= link_to patch_path( @next_patch ), class: "animate-bounce" do %>
-                <svg xmlns="http://www.w3.org/2000/svg" class = "size-20 fill-tan" viewBox="0 0 256 512"><!--!Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2025 Fonticons, Inc.--><path d="M246.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-128-128c-9.2-9.2-22.9-11.9-34.9-6.9s-19.8 16.6-19.8 29.6l0 256c0 12.9 7.8 24.6 19.8 29.6s25.7 2.2 34.9-6.9l128-128z"/></svg>
-            <% end %>
+            </div>
         </div>
     </div>
 </div>
