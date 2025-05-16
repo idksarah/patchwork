@@ -1,0 +1,11 @@
+<h1>You've been invited to join <%= @project.name %>!</h1>
+
+<p>Email: <strong><%= @invite_email %></strong></p>
+
+<p>
+  To join, continue with your Slack account:
+</p>
+
+<%= button_to "Sign in with Slack", user_slack_openid_omniauth_authorize_path, method: :post %>
+
+<!-- idk what this file does icl>

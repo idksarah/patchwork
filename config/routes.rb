@@ -1,5 +1,11 @@
 Rails.application.routes.draw do
+  get "invites/accept"
   devise_for :users, controllers: { omniauth_callbacks: "users/omniauth_callbacks" }, skip: [ :sessions, :registrations ]
+
+  resources :projects, only: [ :new, :create, :show, :index ] do
+    resources :contributions, only: [ :create, :new ]
+  end
+  resources :project_memberships, only: [ :create ]
 
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
@@ -23,6 +29,7 @@ Rails.application.routes.draw do
   get "/faq", to: "pages#faq"
   get "/time_tracking", to: "pages#time_tracking"
   get "/prizes", to: "pages#prizes"
+  get "/invites/accept", to: "invites#accept", as: :accept_invite
 
   resources :patches
 

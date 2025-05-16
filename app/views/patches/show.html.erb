@@ -7,18 +7,44 @@
             <% end %>
 
             <%= render SignComponent.new(class_name: "flex items-center justify-center") do |component|  %>
-                <%= component.with_children do %>
-                        <%= render HeadingComponent.new(title: @patch.name, class_name: "text-5xl md:text-7xl w-max") %>
-                        <%= image_tag @patch.image_url, class: "h-48" %>
-                        <span class = "font-body text-white"><%= @patch.description %></span>
+
+            <%= component.with_children do %>
+                    <%= render HeadingComponent.new(title: @patch.name, class_name: "text-5xl md:text-7xl w-max") %>
+                    <%= image_tag @patch.image_url, class: "h-48" %>
+                    <span class = "font-body text-white"><%= @patch.description %></span>
+            <% end %>
+        <% end %>
+            <div class="flex gap-4">
+                <button type="button" data-action="click->project-form#showStart" class="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition">Start a Project</button>
+                <button type="button" class="bg-gray-400 text-white px-4 py-2 rounded-lg opacity-50 cursor-not-allowed" disabled>Join a Project (coming soon)</button>
+                </div>
+
+                <!-- deal with hidden stuff later -->
+                <div class="flex flex-col gap-4 items-start" data-project-form-target="startForm">
+                <%= form_with model: Project.new, url: projects_path, local: true do |f| %>
+                    <div>
+                    <%= f.label :name, "Project Name" %>
+                    <%= f.text_field :name, value: "New Project", class: "border rounded px-2 py-1 w-64" %>
+                    </div>
+
+                    <div>
+                    <%= f.label :description, "Project Description" %>
+                    <%= f.text_area :description, value: "Write your project details here...", rows: 4, class: "border rounded px-2 py-1 w-64" %>
+                    </div>
+
+                    <div>
+                    <%= f.label :invite_emails, "Invite Collaborators (comma-separated emails)" %>
+                    <%= text_field_tag :invite_emails, "", class: "border rounded px-2 py-1 w-64" %>
+                    </div>
+
+                    <%= f.submit "Create Project", class: "bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700" %>
                 <% end %>
-            <% end %>       
+                </div>
 
             <%= link_to patch_path( @next_patch ), class: "animate-bounce" do %>
                 <svg xmlns="http://www.w3.org/2000/svg" class = "size-20 fill-tan" viewBox="0 0 256 512"><!--!Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2025 Fonticons, Inc.--><path d="M246.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-128-128c-9.2-9.2-22.9-11.9-34.9-6.9s-19.8 16.6-19.8 29.6l0 256c0 12.9 7.8 24.6 19.8 29.6s25.7 2.2 34.9-6.9l128-128z"/></svg>
             <% end %>
         </div>
-        <span class = "py-2 font-body flex flex-row justify-center"><%= link_to "return?", patches_path %></span>
     </div>
 </div>
 

@@ -1,0 +1,14 @@
+<h1>You're invited to join <%= @project.name %>!</h1>
+
+<p>hai FREAK (<%= @invitee_email %>)</p>
+
+<p>
+  You have been invited to join the project "<%= @project.name %>".
+</p>
+
+<p>
+  To accept the invitation and join the project, please
+  <a href="<%= @user_slack_openid_omniauth_authorize_url  %>">sign in with Slack</a> first.
+</p>
+
+<p>RAH!</p>

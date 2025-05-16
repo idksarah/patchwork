@@ -22,6 +22,15 @@ class Users::OmniauthCallbacksController < Devise::OmniauthCallbacksController
       }
       redirect_to root_path
     end
+    if request.env["omniauth.params"]["state"]
+      state = Rack::Utils.parse_nested_query[request.env "omniauth.params"]["state"]
+      project_id = state["project_id"]
+      if project_id
+        project = Project.find_by(id: project_id)
+        ProjectMembership.find_or_create_by(user: current_user, project: project) if project
+      end
+      redirect_to root_path, notice: "successfully joined the #{project.name}!"
+    end
   end
 
   def failure
