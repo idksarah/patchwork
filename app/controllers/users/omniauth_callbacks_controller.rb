@@ -2,6 +2,12 @@ require "httparty"
 class Users::OmniauthCallbacksController < Devise::OmniauthCallbacksController
   # See https://github.com/omniauth/omniauth/wiki/FAQ#rails-session-is-clobbered-after-callback-on-developer-strategy
   skip_before_action :verify_authenticity_token
+  before_action do
+    Rails.logger.info "🌐 OmniAuth request.env['omniauth.params']: #{request.env['omniauth.params'].inspect}"
+    Rails.logger.info "🌐 OmniAuth request.env['omniauth.auth']: #{request.env['omniauth.auth'].to_hash.inspect rescue 'No auth data'}"
+    Rails.logger.info "🌐 OmniAuth request.env['rack.request.query_hash']: #{request.env['rack.request.query_hash'].inspect}"
+  end
+
 
   def slack_openid
     # You need to implement the method below in your model (e.g. app/models/user.rb)
