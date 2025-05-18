@@ -29,8 +29,7 @@ Rails.application.routes.draw do
   get "/faq", to: "pages#faq"
   get "/time_tracking", to: "pages#time_tracking"
   get "/prizes", to: "pages#prizes"
-  get "/invites/accept", to: "invites#accept", as: :accept_invite
-
+  get "/accept", to: "invites#accept"
   resources :patches
 
   devise_scope :user do

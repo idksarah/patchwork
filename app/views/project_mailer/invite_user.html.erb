@@ -8,7 +8,7 @@
 
 <p>
   To accept the invitation and join the project, please
-  <a href="<%= @user_slack_openid_omniauth_authorize_url  %>">sign in with Slack</a> first.
+  <a href="<%= invites_accept_url(project_id: @project.id, email: @invitee_email) %>">sign in</a> first.
 </p>
 
 <p>RAH!</p>

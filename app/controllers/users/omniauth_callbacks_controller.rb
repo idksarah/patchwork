@@ -10,8 +10,17 @@ class Users::OmniauthCallbacksController < Devise::OmniauthCallbacksController
     @display_name = response.dig("profile", "display_name").presence || response.dig("profile", "real_name")
 
     @user = User.from_omniauth(request.env["omniauth.auth"], @display_name)
+
+    if request.env["omniauth.params"]["state"]
+      state = Rack::Utils.parse_nested_query[request.env "omniauth.params"]["state"]
+      project_id = state["project_id"]
+      project = Project.find_by(id: project_id)
+      ProjectMembership.find_or_create_by(user: current_user, project: project) if project
+      redirect_to project_path(project), notice: "successfully joined #{project.name}!"
+      return
+    end
     if @user.persisted?
-      sign_in_and_redirect @user, event: :authentication # this will throw if @user is not activated
+      sign_in_and_redirect @user, event: :authentication
       set_flash_message(:notice, :success, kind: "slack_openid") if is_navigational_format?
     else
       session["devise.slack_openid_data"] = {
@@ -21,15 +30,6 @@ class Users::OmniauthCallbacksController < Devise::OmniauthCallbacksController
         email: request.env["omniauth.auth"].info.email
       }
       redirect_to root_path
-    end
-    if request.env["omniauth.params"]["state"]
-      state = Rack::Utils.parse_nested_query[request.env "omniauth.params"]["state"]
-      project_id = state["project_id"]
-      if project_id
-        project = Project.find_by(id: project_id)
-        ProjectMembership.find_or_create_by(user: current_user, project: project) if project
-      end
-      redirect_to root_path, notice: "successfully joined the #{project.name}!"
     end
   end
 

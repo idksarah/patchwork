@@ -24,9 +24,8 @@
                 <button type="button" data-action="click->project-form#showStart" class="bg-tan text-white px-4 py-2 rounded-lg  transition">Start a Project</button>
                 <button type="button" class="bg-tan text-white px-4 py-2 rounded-lg opacity-50 cursor-not-allowed" disabled>Join a Project (coming soon)</button>
             </div>
-
-                <!-- deal with hidden stuff later -->
-                <div class="flex flex-col gap-4 grow-1 *:font-body *:text-xl" data-project-form-target="startForm">
+            <!-- make it so it's initially hidden -->
+            <div class="flex flex-col gap-4 grow-1 *:font-body *:text-xl" data-project-form-target="startForm">
                 <%= form_with model: Project.new, url: projects_path, local: true do |f| %>
                     <div>
                     <%= f.label :name, "Project Name" %>
@@ -45,7 +44,7 @@
 
                     <div><%= f.submit "Create Project", class: "bg-cream text-brown px-4 py-2 rounded hover:bg-tan hover:text-white" %></div>
                 <% end %>
-                </div>
+            </div>
             </div>
         </div>
     </div>
