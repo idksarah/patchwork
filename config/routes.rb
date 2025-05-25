@@ -30,6 +30,7 @@ Rails.application.routes.draw do
   get "/time_tracking", to: "pages#time_tracking"
   get "/prizes", to: "pages#prizes"
   get "/accept", to: "invites#accept"
+  get "/slack_auth_redirect", to: "invites#slack_auth_redirect", as: :slack_auth_redirect
   resources :patches
 
   devise_scope :user do
