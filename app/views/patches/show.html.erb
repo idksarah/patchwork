@@ -21,35 +21,35 @@
         </div>
         <div class = "flex flex-col gap-4">
             <div class="flex flex-row gap-4 *:font-heading *:text-lg">
-                <button type="button" data-action="click->project-form#showStart" class="bg-tan text-white px-4 py-2 rounded-lg  transition">Start a Project</button>
-                <button type="button" class="bg-tan text-white px-4 py-2 rounded-lg opacity-50 cursor-not-allowed" disabled>Join a Project (coming soon)</button>
+                <button type="button" data-action="click->project-form#showStart" class="bg-tan text-white px-4 py-2 rounded-lg  transition cursor-pointer">start a project</button>
+                <button type="button" class="bg-tan text-white px-4 py-2 rounded-lg transition cursor-pointer">join a project</button>
             </div>
             <!-- make it so it's initially hidden -->
             <div class="flex flex-col gap-4 grow-1 *:font-body *:text-xl" data-project-form-target="startForm">
                 <%= form_with model: Project.new, url: projects_path, local: true do |f| %>
                     <div>
-                    <%= f.label :name, "Project Name" %>
-                    <%= f.text_field :name, placeholder: "New Project", class: "border rounded px-2 py-1 w-64" %>
+                    <%= f.label :name, "project name" %>
+                    <%= f.text_field :name, required: true, placeholder: "new project", class: "border rounded px-2 py-1 w-64" %>
                     </div>
 
                     <div>
-                    <%= f.label :description, "Project Description" %>
-                    <%= f.text_area :description, placeholder: "Write your project details here...", rows: 4, class: "border rounded px-2 py-1 w-64" %>
+                    <%= f.label :description, "project description" %>
+                    <%= f.text_area :description, required: true, placeholder: "write your project details here...", rows: 4, class: "border rounded px-2 py-1 w-64" %>
                     </div>
 
                     <div>
-                    <%= f.label :invite_emails, "Invite Collaborators" %>
-                    <%= text_field_tag :invite_emails, "", placeholder: "alice@email.com,bob@email.com", class: "border rounded px-2 py-1 w-64" %>
+                    <%= f.label :invite_emails, "invite collaborators" %>
+                    <%= f.text_field :invite_emails, "", placeholder: "alice@email.com,bob@email.com", class: "border rounded px-2 py-1 w-64" %>
                     </div>
 
-                    <div><%= f.submit "Create Project", class: "bg-cream text-brown px-4 py-2 rounded hover:bg-tan hover:text-white" %></div>
+                    <div><%= f.submit "create project", class: "bg-cream text-brown px-4 py-2 rounded hover:bg-tan hover:text-white" %></div>
                 <% end %>
             </div>
             <div class="flex flex-col gap-4 grow-1 *:font-body *:text-x1" data-project-form-target="startForm">
-                <%= form_with url: join_project_path, method: :post, local:true do |form|%>
+                <%= form_with url: join_project_path, method: :post, local:true do |f|%>
                     <div>
-                        <%= form.label :join_code, "enter join code!" %><br>
-                        <%= form.text_field :join_code%>
+                        <%= f.label :join_code, "enter join code!" %><br>
+                        <%= f.text_field :join_code, required: true, class: "border rounded px-2 py-1 w-64" %>
                     </div>
                     <div>
                         <%= form.submit "join project"%>
