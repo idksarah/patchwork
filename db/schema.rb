@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_05_16_055214) do
+ActiveRecord::Schema[8.0].define(version: 2025_05_30_073119) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -49,7 +49,11 @@ ActiveRecord::Schema[8.0].define(version: 2025_05_16_055214) do
     t.bigint "created_by_id"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "join_code"
+    t.bigint "user_id"
     t.index ["created_by_id"], name: "index_projects_on_created_by_id"
+    t.index ["join_code"], name: "index_projects_on_join_code", unique: true
+    t.index ["user_id"], name: "index_projects_on_user_id"
   end
 
   create_table "users", force: :cascade do |t|
@@ -77,5 +81,6 @@ ActiveRecord::Schema[8.0].define(version: 2025_05_16_055214) do
   add_foreign_key "contributions", "users"
   add_foreign_key "project_memberships", "projects"
   add_foreign_key "project_memberships", "users"
+  add_foreign_key "projects", "users"
   add_foreign_key "projects", "users", column: "created_by_id"
 end

@@ -2,6 +2,7 @@ class ProjectsController < ApplicationController
   def create
     @project = Project.new(project_params)
     @project.creator = current_user
+    @project.join_code = ("a".."z").to_a.shuffle[0, 8].join
     if @project.save
       ProjectMembership.create(user: current_user, project: @project)
 
@@ -18,6 +19,17 @@ class ProjectsController < ApplicationController
 
   def index
     @projects = Project.all
+  end
+
+  def join
+    join_code = params[:join_code]
+    project = Project.find_by(join_code: join_code)
+    if project
+      ProjectMembership.create(user: current_user, project: project)
+      redirect_to project_path(project), notice: "joined project!"
+    else
+      redirect_to root_path, alert: "invalid join code. try again?"
+    end
   end
 
   private
