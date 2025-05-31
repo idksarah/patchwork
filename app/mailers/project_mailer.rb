@@ -3,7 +3,7 @@ class ProjectMailer < ApplicationMailer
   def invite_user(email, project)
     @project = project
     @invite_url = invites_accept_url(email: email, project_id: project.id)
-
-    mail(to: email, subject: "You're invited to join #{project.creator.name}'s #{project.name}!")
+    mail(to: email, subject: "patchwork: join #{project.name}!")
+    puts mail.body.encoded
   end
 end

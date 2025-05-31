@@ -39,7 +39,7 @@
 
                     <div>
                     <%= f.label :invite_emails, "invite collaborators" %>
-                    <%= f.text_field :invite_emails, "", placeholder: "alice@email.com,bob@email.com", class: "border rounded px-2 py-1 w-64" %>
+                    <%= f.text_field :invite_emails, required: true, placeholder: "alice@email.com,bob@email.com", class: "border rounded px-2 py-1 w-64" %>
                     </div>
 
                     <div><%= f.submit "create project", class: "bg-cream text-brown px-4 py-2 rounded hover:bg-tan hover:text-white" %></div>
@@ -52,7 +52,7 @@
                         <%= f.text_field :join_code, required: true, class: "border rounded px-2 py-1 w-64" %>
                     </div>
                     <div>
-                        <%= form.submit "join project"%>
+                        <%= f.submit "join project"%>
                     </div>
                 <% end %>
             </div>

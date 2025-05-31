@@ -1,14 +1,12 @@
-<h1>You're invited to join <%= @project.name %>!</h1>
+<h1>patchwork: join <%= @project.name %>!</h1>
 <%# put some current info about the project here like an img or something idc %>
-<p>hai FREAK (<%= @invitee_email %>)</p>
+<p>hey, it's sarah!</p>
 
 <p>
-  You have been invited to join the project "<%= @project.name %>".
+  you have been invited to join "<%= @project.name %>" with code <b><%=@project.join_code%> </b>.
 </p>
 
 <p>
-  To accept the invitation and join the project, please
-  <a href="<%= invites_accept_url(project_id: @project.id, email: @invitee_email) %>">sign in</a> and enter the join code!.
+  to accept the invitation and join the project, please head to
+  <a href="<%= invites_accept_url(project_id: @project.id) %>">patchwork</a>, sign in, and enter the join code!
 </p>
-
-<p>RAH!</p>

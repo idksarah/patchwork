@@ -2,11 +2,12 @@ class ProjectsController < ApplicationController
   def create
     @project = Project.new(project_params)
     @project.creator = current_user
-    @project.join_code = ("a".."z").to_a.shuffle[0, 8].join
+    @project.join_code = ("a".."z").to_a.shuffle[0, 6].join
+    @project.invite_emails = params[:project][:invite_emails]
     if @project.save
       ProjectMembership.create(user: current_user, project: @project)
 
-      invite_emails = params[:invite_emails].to_s.split(",").map(&:strip).uniq
+      invite_emails = @project.invite_emails.to_s.split(",").map(&:strip).uniq
       invite_emails.each do |email|
         ProjectMailer.invite_user(email, @project).deliver_now # i think need to be deliver_later during prod
       end
@@ -34,6 +35,6 @@ class ProjectsController < ApplicationController
 
   private
   def project_params
-    params.require(:project).permit(:name, :description, :invite_emails)
+    params.require(:project).permit(:name, :description)
   end
 end
