@@ -65,7 +65,7 @@ group :test do
   gem "selenium-webdriver"
 end
 
-gem "view_component", "~> 3.21"
+gem "view_component", "~> 3.23"
 
 gem "omniauth-slack-openid"
 
