@@ -4,6 +4,7 @@ class ProjectsController < ApplicationController
     @project.creator = current_user
     @project.join_code = ("a".."z").to_a.shuffle[0, 6].join
     @project.invite_emails = params[:project][:invite_emails]
+
     if @project.save
       ProjectMembership.create(user: current_user, project: @project)
 
@@ -12,6 +13,9 @@ class ProjectsController < ApplicationController
         ProjectMailer.invite_user(email, @project).deliver_now # i think need to be deliver_later during prod
       end
       redirect_to @project, notice: "project created and invites sent!"
+    else
+      Rails.logger.debug "Project save failed: #{@project.errors.full_messages.join(', ')}"
+      flash[:alert] = @project.errors.full_messages.to_sentence
     end
   end
   def show
@@ -35,6 +39,6 @@ class ProjectsController < ApplicationController
 
   private
   def project_params
-    params.require(:project).permit(:name, :description)
+    params.require(:project).permit(:name, :description, :patch_id, :invite_emails)
   end
 end

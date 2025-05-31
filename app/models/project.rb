@@ -5,6 +5,7 @@ class Project < ApplicationRecord
   has_many :project_memberships
   has_many :users, through: :project_memberships
   has_many :contributions
+  belongs_to :patch
 
   validates :name, :description, presence: true
 

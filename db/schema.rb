@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_05_30_073119) do
+ActiveRecord::Schema[8.0].define(version: 2025_05_31_162431) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -51,8 +51,10 @@ ActiveRecord::Schema[8.0].define(version: 2025_05_30_073119) do
     t.datetime "updated_at", null: false
     t.string "join_code"
     t.bigint "user_id"
+    t.bigint "patch_id", null: false
     t.index ["created_by_id"], name: "index_projects_on_created_by_id"
     t.index ["join_code"], name: "index_projects_on_join_code", unique: true
+    t.index ["patch_id"], name: "index_projects_on_patch_id"
     t.index ["user_id"], name: "index_projects_on_user_id"
   end
 
@@ -81,6 +83,7 @@ ActiveRecord::Schema[8.0].define(version: 2025_05_30_073119) do
   add_foreign_key "contributions", "users"
   add_foreign_key "project_memberships", "projects"
   add_foreign_key "project_memberships", "users"
+  add_foreign_key "projects", "patches"
   add_foreign_key "projects", "users"
   add_foreign_key "projects", "users", column: "created_by_id"
 end
