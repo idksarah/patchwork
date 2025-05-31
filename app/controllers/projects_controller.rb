@@ -37,8 +37,17 @@ class ProjectsController < ApplicationController
     end
   end
 
+  def update
+    @project = Project.find(params[:id])
+    if @project.update(project_params)
+      redirect_to @project, notice: "project updated!"
+    else
+      render :edit, status: unprocessable_entity
+    end
+  end
+
   private
   def project_params
-    params.require(:project).permit(:name, :description, :patch_id, :invite_emails)
+    params.require(:project).permit(:name, :description, :patch_id, :invite_emails, :image_url, :demo_url)
   end
 end

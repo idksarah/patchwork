@@ -12,10 +12,10 @@ document.addEventListener("DOMContentLoaded", function() {
     if(event.target.id === 'toggle-sfx') {
       sfx_on = !sfx_on;
       toggle_sfx.src = sfx_on ? console.log('what') : console.log('meow');
-      toggle_sfx.src = sfx_on ? 'https://hc-cdn.hel1.your-objectstorage.com/s/v3/082f52def4e4f6033f7f6fc48102b0cdd1ce802e_img_2791.jpg' :  'https://hc-cdn.hel1.your-objectstorage.com/s/v3/a36cc4452e31e191a92a1101f0d7d0ae98495a5d_img_2792.jpg';
+      toggle_sfx.src = sfx_on ? 'https://hc-cdn.hel1.your-objectstorage.com/s/v3/b8e6fd8e0afbc119130c075af838c72958728df6_image.png' :  'https://hc-cdn.hel1.your-objectstorage.com/s/v3/7b74427bd13b7e4d9662585c20a355208c632627_image.png';
       return;
     }
-
+// to-do: global sound toggle
     let el = event.target.closest('a.btn');
     if (el && sfx_on) {
       event.preventDefault();

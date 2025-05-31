@@ -10,6 +10,8 @@ class PatchesController < ApplicationController
   def show
     @previous_patch = @patch.prev_item
     @next_patch = @patch.next_item
+    @patch = Patch.find(params[:id])
+    @project = Project.joins(:project_memberships).where(patch_id: @patch.id, project_memberships: { user_id: current_user.id }).first
   end
 
   def new
