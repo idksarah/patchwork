@@ -1,6 +1,0 @@
-<h1>Join <%= @project.name %> via Slack</h1>
-<p>You're accepting an invite sent to <strong><%= @invite_email %></strong></p>
-<%= form_with url: user_slack_openid_omniauth_authorize_path, method: :post, local: true do %>
-    <%= hidden_field_tag :state, @oauth_state %>
-    <%= submit_tag "sign in with slack", class: "btn btn-primary" %>
-<% end %>
