@@ -4,7 +4,7 @@
             <%= render HeadingComponent.new(title: "faq", class_name: "text-4xl md:text-6xl") %>
             
             <div class = "bg-cream grow overflow-scroll rounded-4xl"> 
-                <div class="relative flex flex-col gap-8 h-full items-center">
+                <div class="relative grid grid-cols-1 md:grid-cols-2 gap-8 h-full">
                     <%= render QaComponent.new(question:"what's pathcowkr!!!!?!?!", answer:"most aura ysws EVER :DDDD")%>
                     <%= render QaComponent.new(question:"is it free", answer:"ofc it is")%>
                     <%= render QaComponent.new(question:"when this end", answer:"idk icl")%>
