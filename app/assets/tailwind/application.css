@@ -34,6 +34,9 @@
 }
 
 @layer base {
+  html {
+    @apply text-lg font-body
+  }
     .font-outline-4 {
       -webkit-text-stroke: 4px black;
     }

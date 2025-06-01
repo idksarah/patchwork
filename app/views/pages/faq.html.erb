@@ -3,7 +3,7 @@
         <div class = "relative flex flex-col gap-8">
             <%= render HeadingComponent.new(title: "faq", class_name: "text-4xl md:text-6xl") %>
             
-            <div class = "bg-cream grow overflow-scroll rounded-4xl "> 
+            <div class = "bg-cream grow rounded-4xl "> 
                 <div class="relative grid grid-cols-1 md:grid-cols-2 gap-8">
                     <%= render QaComponent.new(question:"do i have to work in a group?", answer:"the goal of patchwork is to foster a greater sense of community with your other hackers, so, yes, you do!")%>
                     <%= render QaComponent.new(question:"how do i find someone to work with?", answer:"talk to someone you've been wanting to but haven't found the opportunity, or find someone new in #patchwork :)")%>
