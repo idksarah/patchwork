@@ -12,6 +12,9 @@ class PatchesController < ApplicationController
     @next_patch = @patch.next_item
     @patch = Patch.find(params[:id])
     @project = Project.joins(:project_memberships).where(patch_id: @patch.id, project_memberships: { user_id: current_user.id }).first
+    if @project
+      @contribution = Contribution.find_by(user_id: current_user.id, project_id: @project.id)
+    end
   end
 
   def new

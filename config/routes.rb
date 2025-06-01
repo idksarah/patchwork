@@ -33,6 +33,7 @@ Rails.application.routes.draw do
   get "/slack_auth_redirect", to: "invites#slack_auth_redirect", as: :slack_auth_redirect
   post "projects/join", to: "projects#join", as: :join_project
   resources :projects, only: [ :create, :update ]
+  resources :contributions
   resources :patches
 
   devise_scope :user do

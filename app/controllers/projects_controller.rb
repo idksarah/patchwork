@@ -7,12 +7,12 @@ class ProjectsController < ApplicationController
 
     if @project.save
       ProjectMembership.create(user: current_user, project: @project)
-
+      Contribution.create!(user_id: current_user.id, project_id: @project.id, content: "")
       invite_emails = @project.invite_emails.to_s.split(",").map(&:strip).uniq
       invite_emails.each do |email|
         ProjectMailer.invite_user(email, @project).deliver_now # i think need to be deliver_later during prod
       end
-      redirect_to @project, notice: "project created and invites sent!"
+      redirect_back fallback_location: root_path, notice: "project created and invites sent!"
     else
       Rails.logger.debug "Project save failed: #{@project.errors.full_messages.join(', ')}"
       flash[:alert] = @project.errors.full_messages.to_sentence
@@ -31,7 +31,7 @@ class ProjectsController < ApplicationController
     project = Project.find_by(join_code: join_code)
     if project
       ProjectMembership.create(user: current_user, project: project)
-      redirect_to project_path(project), notice: "joined project!"
+      redirect_back fallback_location: root_path, notice: "joined project!"
     else
       redirect_to root_path, alert: "invalid join code. try again?"
     end
@@ -40,7 +40,7 @@ class ProjectsController < ApplicationController
   def update
     @project = Project.find(params[:id])
     if @project.update(project_params)
-      redirect_to @project, notice: "project updated!"
+      redirect_back fallback_location: root_path, notice: "project updated!"
     else
       render :edit, status: unprocessable_entity
     end

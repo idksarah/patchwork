@@ -1,0 +1,11 @@
+<div class="flex flex-col gap-4 *:font-body *:text-xl mt-8">
+  <%= form_with model: @contribution, url: contribution_path(@contribution), method: :patch, local: true do |f| %>
+    <div>
+        <%= f.label :content, "describe how you contributed to this project *" %><br>
+        <%= f.text_field :content, required: true, class: "border rounded px-2 py-1 w-64", placeholder: "Designed UI, structured backend, pet the cat" %>
+    </div>
+    <div>
+        <%= f.submit "update contribution", class: "bg-tan text-white px-4 py-2 rounded hover:bg-cream hover:text-brown" %>
+    </div>
+  <% end %>
+</div>

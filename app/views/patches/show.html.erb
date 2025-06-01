@@ -58,7 +58,10 @@
             </div>
         </div>
         <% if @project.present? %>
-            <%= render "projects/edit_form", project: @project %>
+            <div class="flex flex-row"> 
+                <%= render "projects/edit_form", project: @project %>
+                <%= render "contributions/edit_form", contribution: @contribution%>
+            </div>
         <% end %>
     </div>
 </div>

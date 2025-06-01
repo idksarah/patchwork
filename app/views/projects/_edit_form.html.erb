@@ -1,33 +1,30 @@
-
 <div class="flex flex-col gap-4 *:font-body *:text-xl mt-8">
   <p>share your join code!: <%= project.join_code%> </p>
-  <h2 class="text-2xl font-heading mb-2">Edit Project</h2>
-  <div>
-</div>
 
   <%= form_with model: @project, url: project_path(@project), method: :patch, local: true do |f| %>
     <div>
-      <%= f.label :name, "Project Name *" %><br>
-      <%= f.text_field :name, required: true, class: "border rounded px-2 py-1 w-64", placeholder: "Enter project name" %>
+      <%= f.label :name, "project name *" %><br>
+      <%= f.text_field :name, required: true, class: "border rounded px-2 py-1 w-64", placeholder: "patchwork" %>
     </div>
 
     <div>
-      <%= f.label :description, "Project Description *" %><br>
-      <%= f.text_area :description, required: true, rows: 4, class: "border rounded px-2 py-1 w-64", placeholder: "Enter project description" %>
+      <%= f.label :description, "project description *" %><br>
+      <%= f.text_area :description, required: true, rows: 4, class: "border rounded px-2 py-1 w-64", placeholder: "sewing robot with 10 arms to patch all the holes in my clothes!" %>
     </div>
 
     <div>
-      <%= f.label :image_url, "Image URL" %><br>
+      <%= f.label :image_url, "image url (use #cdn) *" %><br>
       <%= f.text_field :image_url, class: "border rounded px-2 py-1 w-64", placeholder: "https://..." %>
     </div>
 
     <div>
-      <%= f.label :demo_url, "Demo URL" %><br>
+      <%= f.label :demo_url, "demo url *" %><br>
       <%= f.text_field :demo_url, class: "border rounded px-2 py-1 w-64", placeholder: "https://..." %>
     </div>
 
     <div>
-      <%= f.submit "Update Project", class: "bg-tan text-white px-4 py-2 rounded hover:bg-cream hover:text-brown" %>
+      <%= f.submit "update project", class: "bg-tan text-white px-4 py-2 rounded hover:bg-cream hover:text-brown" %>
     </div>
   <% end %>
+  <button > ship project! later! when i getg to it!</button>
 </div>
