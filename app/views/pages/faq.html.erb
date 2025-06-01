@@ -1,27 +1,22 @@
 <%= render SignComponent.new do |component| %>
     <%= component.with_children do %>
-        <div class = "relative flex flex-col gap-8 h-full">
+        <div class = "relative flex flex-col gap-8">
             <%= render HeadingComponent.new(title: "faq", class_name: "text-4xl md:text-6xl") %>
             
-            <div class = "bg-cream grow overflow-scroll rounded-4xl"> 
-                <div class="relative grid grid-cols-1 md:grid-cols-2 gap-8 h-full">
+            <div class = "bg-cream grow overflow-scroll rounded-4xl "> 
+                <div class="relative grid grid-cols-1 md:grid-cols-2 gap-8">
                     <%= render QaComponent.new(question:"do i have to work in a group?", answer:"the goal of patchwork is to foster a greater sense of community with your other hackers, so, yes, you do!")%>
                     <%= render QaComponent.new(question:"how do i find someone to work with?", answer:"talk to someone you've been wanting to but haven't found the opportunity, or find someone new in #patchwork :)")%>
-                    <%= render QaComponent.new(question:"ok, well, how many people can i work with?", answer:"max of 4 people per project! \n note that each person must both describe their contributions when submitting the project, as well as make commits on the github repo so that we can verify their work")%>
+                    <%= render QaComponent.new(question:"ok, well, how many people can i work with?", answer:"max of 4 people per project! \n note that each person must both describe their contributions when submitting the project, as well as make hourly commits so we can verify their work")%>
                     <%= render QaComponent.new(question:"what can i make?", answer:"whatever you like! mainly! each patch has its own 'theme', eg karoake has a focus on creating music and co-op has a focus on...co-op. as long as you follow these general guidelies, you can build whatever you'd like!")%>
-                    <%= render QaComponent.new(question:"can i submit an existing project?", answer:"if you've <b>just started</b> and can find a way to actively involve all of your team members, ask in #patchwork-help and we will decide on a case-by-case basis. \n in this case, you must have a clear plan of what each team member will do, although that can change as you build. ")%>
+                    <%= render QaComponent.new(question:"can i submit an existing project?", answer:"if you've just started and can find a way to actively involve your team members, ask in #patchwork-help and we will decide on a case-by-case basis. you must have a clear plan of what each team member will do, although that can change as you build. ")%>
 
 
                     <%= render QaComponent.new(question:"is it free?", answer:"yes! prizes and shipping are entirely paid for hack club. your country may charge a customs duty on certain items, though 3: ")%>
                     <%= render QaComponent.new(question:"who can participate?", answer:"you need to be a high schooler (or younger) or under 19")%>
                     <%= render QaComponent.new(question:"what type of projects count?", answer:"projects need to be open source (ie, linked to a github repo) and have a way for other people to experience it (eg, a game, website, or video demo). and please, follow hack club's <a href='https://hackclub.com/conduct/'>code of conduct</a>")%>
-                    <%= render QaComponent.new(question:"how many projects can i submit?", answer:"one per patch")%>
-                    <%= render QaComponent.new(question:"what programs do i need?", answer:"all you need is github, slack, and a code editor")%>
-                    <%= render QaComponent.new(question:"i have more questions!", answer:"ask in #patchwork or dm @idksarah on slack")%>
                     <%= render QaComponent.new(question:"does school or a job count?", answer:"no!")%>
-
-                    <%= render QaComponent.new(question:"do i need to hit a certain number of hours?", answer: "check the prizes page")%>
-                    <%= render QaComponent.new(question:"how are hours tracked?", answer:"check the time tracking page!")%>
+                    <%= render QaComponent.new(question:"i have more questions!", answer:"ask in #patchwork or dm @idksarah on slack")%>
                 </div>
             </div>
         </div>
