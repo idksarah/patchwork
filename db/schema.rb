@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_05_31_231610) do
+ActiveRecord::Schema[8.0].define(version: 2025_06_02_175356) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -31,6 +31,25 @@ ActiveRecord::Schema[8.0].define(version: 2025_05_31_231610) do
     t.string "image_url"
     t.string "name"
     t.string "description"
+  end
+
+  create_table "prize_purchases", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.bigint "prize_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["prize_id"], name: "index_prize_purchases_on_prize_id"
+    t.index ["user_id"], name: "index_prize_purchases_on_user_id"
+  end
+
+  create_table "prizes", force: :cascade do |t|
+    t.string "name"
+    t.text "description"
+    t.integer "remaining", default: 0
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.string "image_url", null: false
+    t.integer "price", default: 1, null: false
   end
 
   create_table "project_memberships", force: :cascade do |t|
@@ -77,12 +96,15 @@ ActiveRecord::Schema[8.0].define(version: 2025_05_31_231610) do
     t.string "role"
     t.boolean "admin"
     t.json "scrapbook"
+    t.integer "threading", default: 0, null: false
     t.index ["email"], name: "index_users_on_email", unique: true
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
   end
 
   add_foreign_key "contributions", "projects"
   add_foreign_key "contributions", "users"
+  add_foreign_key "prize_purchases", "prizes"
+  add_foreign_key "prize_purchases", "users"
   add_foreign_key "project_memberships", "projects"
   add_foreign_key "project_memberships", "users"
   add_foreign_key "projects", "patches"

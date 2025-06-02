@@ -1,0 +1,16 @@
+<%= render SignComponent.new do |component| %>
+    <% component.with_children do %>
+    <%= render HeadingComponent.new(title: "prizes", class_name: "text-5xl md:text-7xl")%>
+        <div class = "flex flex-wrap flex-row py-5 gap-5 justify-center"> 
+            <% @prizes.each do |prizes| %>
+                <%= link_to prizes do %>
+                <div class = "border-3 bg-brown/50 border-black/50 animate-wiggle hover:scale-105 text-center p-5 *:font-body *:text-white rounded-lg">
+                    <span><%= prizes.name %></span><br>
+                    <span><%= prizes.price%> threading</span>
+                    <%= image_tag prizes.image_url, class: "h-48" %>
+                </div>
+                <% end %>
+            <% end %>
+    </div>
+    <% end %>
+<% end %>

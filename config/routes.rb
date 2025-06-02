@@ -1,4 +1,11 @@
 Rails.application.routes.draw do
+  get "prizes/index"
+  get "prizes/show"
+  get "prizes/new"
+  get "prizes/create"
+  get "prizes/edit"
+  get "prizes/update"
+  get "prizes/destroy"
   get "invites/accept"
   devise_for :users, controllers: { omniauth_callbacks: "users/omniauth_callbacks" }, skip: [ :sessions, :registrations ]
 
@@ -6,6 +13,13 @@ Rails.application.routes.draw do
     resources :contributions, only: [ :create, :new ]
   end
   resources :project_memberships, only: [ :create ]
+
+  resources :projects, only: [ :create, :update ] # icl i forgot the earleir resources were here ummm LOL
+  resources :contributions
+  resources :patches
+  resources :threading, only: [ :create, :update ]
+  resources :prizes
+  resources :prize_purchases, only: [ :create ]
 
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
@@ -32,9 +46,6 @@ Rails.application.routes.draw do
   get "/accept", to: "invites#accept"
   get "/slack_auth_redirect", to: "invites#slack_auth_redirect", as: :slack_auth_redirect
   post "projects/join", to: "projects#join", as: :join_project
-  resources :projects, only: [ :create, :update ]
-  resources :contributions
-  resources :patches
 
   devise_scope :user do
     get "sign_in", to: "devise/sessions#new", as: :new_user_session

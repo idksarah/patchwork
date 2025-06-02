@@ -1,0 +1,32 @@
+<%= render SignComponent.new do |component| %>
+  <%= component.with_children do %>
+    <%= form_with model: prize do |form| %>
+      <div class = "*:font-body *:text-white flex flex-col gap-4">
+        <span>
+          <%= form.label :name %>
+          <%= form.text_field :name, class: "border border-white rounded-lg w-full p-4" %>
+        </span>
+        <span>
+          <%= form.label :image_url %>
+          <%= form.text_field :image_url, class: "border border-white rounded-lg w-full p-4" %>
+        </span>
+        <span>
+          <%= form.label :description %>
+          <%= form.text_field :description, class: "border border-white rounded-lg w-full p-4" %>
+        </span>
+        <span>
+          <%= form.label :price %>
+          <%= form.text_field :price, class: "border border-white rounded-lg w-full p-4" %>
+        </span>
+        <span>
+          <%= form.label :remaining %>
+          <%= form.text_field :remaining, class: "border border-white rounded-lg w-full p-4" %>
+        </span>
+      <div>
+        <%= form.submit %>
+      </div>
+      </div>
+
+    <% end %>
+  <% end %>
+<% end %>

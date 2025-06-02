@@ -3,11 +3,13 @@
         <div class = "relative flex flex-col gap-8 h-full">
             <%= render HeadingComponent.new(title: "prizes", class_name: "text-4xl md:text-6xl") %>
             
-            <div class = "bg-cream grow overflow-scroll rounded-4xl"> 
+            <div class = "bg-cream grow rounded-4xl"> 
                 <div class="relative flex flex-col gap-8 h-full items-center">
                     <p> what if the prizes are actullay just the friensd we made along the way! ? :D </p>
                 </div>
             </div>
+            <% current_user.add_threading(2) %>
+            <p><%= current_user.threading %></p>
         </div>
     <% end %>
 <% end %>

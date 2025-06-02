@@ -1,0 +1,12 @@
+<%= render SignComponent.new(class_name: "flex items-center justify-center gap-4") do |component|  %>
+  <%= component.with_children do %>
+    <%= render HeadingComponent.new(title: @prize.name, class_name: "text-5xl md:text-7xl max-md:w-full w-max") %>
+    <%= image_tag @prize.image_url, class: "h-48" %>
+    <span class = "font-body text-white"><%=@prize.price %></span>
+    <span class = "font-body text-white"><%= @prize.description %></span>
+    <%= form_with url: prize_purchases_path, method: :post do |f|%>
+      <%= hidden_field_tag :prize_id, @prize.id%>
+      <%= f.submit "buy", class:"bg-tan text-white px-4 py-2 rounded-lg transition cursor-pointer"%>
+    <% end %>
+  <% end %>
+<% end %>
