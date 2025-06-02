@@ -18,6 +18,7 @@ class PrizePurchase < ApplicationRecord
 
   def apply_changes
     user.update!(threading: user.threading - prize.price)
-    prize.update!(remaining: (prize.remaining < 0) ? 0 : prize.remaining - 1)
+    # prize.update!(remaining: (prize.remaining < 0) ? 0 : prize.remaining - 1)
+    # stock shouldn't matter bc we'll order after event ends
   end
 end
