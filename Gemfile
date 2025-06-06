@@ -88,3 +88,5 @@ gem "pg", "~> 1.5"
 gem "rack-rewrite", "~> 1.5"
 
 gem "valid_email2"
+
+gem "good_job", "~> 4.10"
